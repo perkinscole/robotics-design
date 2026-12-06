@@ -1,0 +1,2533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survey Aircraft Course Module 0</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: fixed section rail on the left, one document column on the right; rail becomes a scrolling strip on phones. */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --ink:#18212b; --muted:#5a6878; --line:#d5dbe2;
+  --accent:#1c5fa5; --accent-soft:#e3edf8; --warn:#a8480b; --warn-soft:#fbeadc; --ok:#1f6f4a; --ok-soft:#e0f1e8;
+  --display:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12171d; --surface:#1a2129; --ink:#e4e9ee; --muted:#9aa7b5; --line:#2f3944;
+  --accent:#7fb4ea; --accent-soft:#1d3148; --warn:#f0a56c; --warn-soft:#3a2616; --ok:#7fcfa4; --ok-soft:#173326; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171d; --surface:#1a2129; --ink:#e4e9ee; --muted:#9aa7b5; --line:#2f3944;
+  --accent:#7fb4ea; --accent-soft:#1d3148; --warn:#f0a56c; --warn-soft:#3a2616; --ok:#7fcfa4; --ok-soft:#173326; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body)}
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:24px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.brand{font:600 19px/1.2 var(--display);margin:0 8px 4px}
+.sub{font-size:13px;color:var(--muted);margin:0 8px 8px}
+.grp{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 8px 6px}
+nav a{display:block;padding:6px 8px;border-radius:5px;color:var(--ink);text-decoration:none;font-size:15px;border-left:3px solid transparent}
+nav a:hover{background:var(--accent-soft)}
+nav a[aria-current="page"]{background:var(--accent-soft);border-left-color:var(--accent);font-weight:600}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding:28px 32px 80px;min-width:0}
+.banner{background:var(--warn-soft);border-left:4px solid var(--warn);padding:10px 14px;border-radius:4px;font-size:14.5px;margin-bottom:20px;max-width:72ch}
+.view{display:none}.view.on{display:block}
+.file{font:400 12.5px var(--mono);color:var(--muted);margin:0 0 4px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:600;line-height:1.2;text-wrap:balance;margin:1.7em 0 .5em}
+h1{font-size:34px;margin-top:0}h2{font-size:25px;padding-top:.5em;border-top:1px solid var(--line)}h3{font-size:20px}h4{font-size:17px}
+p,ul,ol,blockquote{max-width:70ch}
+li{margin:.25em 0}
+a{color:var(--accent)}
+code{font:400 .88em var(--mono);background:var(--accent-soft);padding:1px 5px;border-radius:3px}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px;margin:0;font-size:13.5px;line-height:1.5}
+pre code{background:none;padding:0}
+blockquote{margin:1em 0;padding:4px 16px;border-left:3px solid var(--accent);background:var(--surface);color:var(--ink)}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.scroll{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.scroll pre{border:0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:nth-child(2){min-width:11em}
+.pill{display:inline-block;font:500 12px/1 var(--mono);padding:4px 7px;border-radius:999px}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.warn{background:var(--warn-soft);color:var(--warn)}
+td.box{font-size:18px;line-height:1;color:var(--muted)}
+figure{margin:1.2em 0;max-width:760px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px}
+img{max-width:100%;display:block}
+@media (max-width:800px){
+  .shell{display:block}
+  nav{position:sticky;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:8px 16px;border-right:0;border-bottom:1px solid var(--line);background:var(--bg);z-index:2;gap:4px}
+  .brand,.sub,.grp{display:none}
+  nav a{white-space:nowrap;border-left:0;border-bottom:3px solid transparent}
+  nav a[aria-current="page"]{border-bottom-color:var(--accent)}
+  main{padding:20px 16px 60px}
+  h1{font-size:28px}h2{font-size:22px}
+  html{scroll-padding-top:60px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav aria-label="Course files">
+<p class="brand">Building Machines That Sense, Decide and Move</p>
+<p class="sub">Module 0 and the parts list</p>
+<p class="grp">Course</p><a href="#overview" data-v="overview">Overview</a><p class="grp">Module 0</p><a href="#session" data-v="session">Session</a><a href="#mission" data-v="mission">Mission requirements</a><a href="#gap-map" data-v="gap-map">Gap map</a><a href="#tutor" data-v="tutor">Tutor prompt</a><a href="#sizing-script" data-v="sizing-script">Sizing script</a><p class="grp">Before Module 1</p><a href="#parts" data-v="parts">Parts list</a><a href="#progress" data-v="progress">Progress and gate</a><p class="grp">Every session</p><a href="#safety-check" data-v="safety-check">Safety check</a><a href="#battery" data-v="battery">Battery procedure</a><a href="#build-log" data-v="build-log">Build log</a>
+</nav>
+<main>
+<div class="banner">The build is stopped at the Module 0 gate. Module 1 is written after the mission requirements and the parts list are approved. 40 of 62 parts prices are from search and not yet checked on the supplier's page.</div>
+<p class="file" id="file"></p>
+<section class="view" id="overview" data-file="course/README.md"><h1 id="overview--building-machines-that-sense-decide-and-move">Building Machines That Sense, Decide and Move</h1>
+<p>A 12-week course in how small aircraft are built, wired, controlled and tested. You learn it by building one: an uncrewed aircraft that flies a wildlife survey.</p>
+<p>This folder is built from the <a href="https://claude.ai/artifact/MM4kEFajqExZeHxZ4Pb13x">course spec</a>, one module at a time.</p>
+<h2 id="overview--where-the-build-stands">Where the build stands</h2>
+<p><strong>Stopped at the Module 0 gate.</strong> Module 1 is written after you have a research question and have approved the parts.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Weeks</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#session">0. Diagnostic, bench and mission</a></td>
+<td>0</td>
+<td>Written</td>
+</tr>
+<tr>
+<td>1. Electricity and aerospace wiring</td>
+<td>1–2</td>
+<td>Waiting on the gate</td>
+</tr>
+<tr>
+<td>2. Sensing and payloads</td>
+<td>3–4</td>
+<td>Not started</td>
+</tr>
+<tr>
+<td>3. Propulsion and airframe</td>
+<td>5–6</td>
+<td>Not started</td>
+</tr>
+<tr>
+<td>4. Flight control and autonomy</td>
+<td>7–8</td>
+<td>Not started</td>
+</tr>
+<tr>
+<td>5. Build quality and test</td>
+<td>9–10</td>
+<td>Not started</td>
+</tr>
+<tr>
+<td>6. Field mission and telling</td>
+<td>11–12</td>
+<td>Not started</td>
+</tr>
+<tr>
+<td>7. Stretch: NASA practice</td>
+<td>13–16</td>
+<td>Not started</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="overview--start-here">Start here</h2>
+<ol>
+<li>Run <a href="#session">module-0/session.md</a>.</li>
+<li>Finish <a href="#mission">module-0/mission-requirements.md</a> with a partner.</li>
+<li>Check and approve <a href="#parts">parts-list.md</a>. About a third of its prices are checked against supplier pages. The rest are from search.</li>
+<li>Tick the gate in <a href="#progress">PROGRESS.md</a>.</li>
+</ol>
+<h2 id="overview--files-used-by-every-module">Files used by every module</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#progress">PROGRESS.md</a></td>
+<td>Where you are, the open decisions and the gate. Read before each module is written.</td>
+</tr>
+<tr>
+<td><a href="#build-log">BUILD_LOG.md</a></td>
+<td>One line and one photo per session. The start of the build record.</td>
+</tr>
+<tr>
+<td><a href="#parts">parts-list.md</a></td>
+<td>Every part, with supplier and estimate</td>
+</tr>
+<tr>
+<td><a href="#safety-check">safety-check.md</a></td>
+<td>Run before any session with power or flight</td>
+</tr>
+<tr>
+<td><a href="#battery">battery-procedure.md</a></td>
+<td>The written procedure for lithium batteries</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="overview--rules-that-hold-throughout">Rules that hold throughout</h2>
+<ul>
+<li>Nothing above 24 V DC.</li>
+<li>No outdoor flight without the FAA certificate, registration and site permission.</li>
+<li>Wildlife limits are set with a biologist and never traded for better data.</li>
+<li>Civil research use only.</li>
+</ul></section><section class="view" id="session" data-file="course/module-0/session.md"><h1 id="session--module-0-diagnostic-bench-and-mission">Module 0: Diagnostic, bench and mission</h1>
+<p>One setup session of 90 minutes, plus the outreach that follows it. You finish with three things: a confirmed gap map, a working bench, and a research question written as mission requirements.</p>
+<p>Module 0 is a setup session, so it runs as three blocks. The seven parts of the lesson format are all here, spread across the blocks.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Minutes</th>
+<th>Hands-on</th>
+<th>You produce</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>On the job, and concept</td>
+<td>10</td>
+<td>0</td>
+<td>Nothing yet</td>
+</tr>
+<tr>
+<td>A. Diagnostic</td>
+<td>30</td>
+<td>25</td>
+<td><a href="#gap-map">gap-map.md</a></td>
+</tr>
+<tr>
+<td>B. Bench</td>
+<td>20</td>
+<td>20</td>
+<td>A bench, and a signed <a href="#battery">battery procedure</a></td>
+</tr>
+<tr>
+<td>C. Mission</td>
+<td>25</td>
+<td>15</td>
+<td>A draft of <a href="#mission">mission-requirements.md</a></td>
+</tr>
+<tr>
+<td>Industry note and log entry</td>
+<td>5</td>
+<td>0</td>
+<td>First line of the <a href="#build-log">build log</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="session--bring-to-the-session">Bring to the session</h2>
+<p>Nothing here needs the parts order. Borrow what you do not own.</p>
+<ul>
+<li>A multimeter. This is a handheld meter that measures voltage, current and resistance. Any model works today.</li>
+<li>One AA battery.</li>
+<li>A VEX IQ robot battery and one VEX IQ motor from your program.</li>
+<li>A tape measure, a phone camera and a notebook.</li>
+<li>A laptop with Python 3, and a map of any place you might survey.</li>
+</ul>
+<p>If you cannot borrow a multimeter, buy the one in row T1 of the <a href="#parts">parts list</a> ahead of the main order.</p>
+<h2 id="session--on-the-job">On the job</h2>
+<p>A technician at an aircraft builder gets a work order: fit a camera pod to a survey aircraft. The first thing they open is the requirement the pod traces to, not the drawing. If no line says what the camera must see, from how high, the pod is the wrong pod no matter how well it is built. Field teams work the same way. A biologist who hears "we flew the marsh" asks what you were counting, from what height, and what the birds did.</p>
+<h2 id="session--concept-a-question-sets-the-aircraft">Concept: a question sets the aircraft</h2>
+<p>A <strong>requirement</strong> is one sentence that says what a system shall do, with a number you can check. Aerospace work starts with requirements and builds down from them. This is called <strong>flow-down</strong>: each requirement sets the ones below it.</p>
+<p><figure><img alt="How a research question flows down to an aircraft" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4NjAgNDAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idCI+Cjx0aXRsZSBpZD0idCI+SG93IGEgcmVzZWFyY2ggcXVlc3Rpb24gZmxvd3MgZG93biB0byBhbiBhaXJjcmFmdDwvdGl0bGU+CjxzdHlsZT50ZXh0e2ZvbnQtZmFtaWx5OkhlbHZldGljYSxBcmlhbCxzYW5zLXNlcmlmO2ZpbGw6IzFhMWExYX0udHtmb250LXNpemU6MTVweH0uc3tmb250LXNpemU6MTNweH0uaHtmb250LXNpemU6MTdweDtmb250LXdlaWdodDpib2xkfS53e3N0cm9rZTojMWExYTFhO3N0cm9rZS13aWR0aDoyLjU7ZmlsbDpub25lO3N0cm9rZS1saW5lY2FwOnJvdW5kO3N0cm9rZS1saW5lam9pbjpyb3VuZH0uYm94e2ZpbGw6I2Y0ZjZmODtzdHJva2U6IzFhMWExYTtzdHJva2Utd2lkdGg6Mn0ucmVke3N0cm9rZTojYzAzOTJifS5ibGt7c3Ryb2tlOiMxYTFhMWF9LmRpbXtzdHJva2U6IzU1NTtzdHJva2Utd2lkdGg6MS4yO2ZpbGw6bm9uZX0uZmlsbHJ7ZmlsbDojYzAzOTJifS5hY2N7ZmlsbDojZGJlOWY2O3N0cm9rZTojMWExYTFhO3N0cm9rZS13aWR0aDoyfS53YXJue2ZpbGw6I2ZkZWNlYTtzdHJva2U6I2MwMzkyYjtzdHJva2Utd2lkdGg6Mn08L3N0eWxlPjxkZWZzPjxtYXJrZXIgaWQ9ImEiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wIDBMMTAgNUwwIDEweiIgZmlsbD0iIzFhMWExYSIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9ImQiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjYiIG1hcmtlckhlaWdodD0iNiIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wIDBMMTAgNUwwIDEweiIgZmlsbD0iIzU1NSIvPjwvbWFya2VyPjwvZGVmcz4KPHJlY3Qgd2lkdGg9Ijg2MCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmZmYiLz4KPHRleHQgeD0iMjAiIHk9IjMwIiBjbGFzcz0iaCI+RWFjaCBib3ggc2V0cyB0aGUgbmV4dCBvbmUuIFJlYWQgbGVmdCB0byByaWdodCwgdG9wIHRvIGJvdHRvbS48L3RleHQ+CjxnPgo8cmVjdCBjbGFzcz0iYWNjIiB4PSIyMCIgeT0iNTUiIHdpZHRoPSIxODAiIGhlaWdodD0iOTAiIHJ4PSI2Ii8+PHRleHQgY2xhc3M9InQiIHg9IjExMCIgeT0iODUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIj5SZXNlYXJjaCBxdWVzdGlvbjwvdGV4dD48dGV4dCBjbGFzcz0icyIgeD0iMTEwIiB5PSIxMDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPldoYXQgZG8geW91IG5lZWQ8L3RleHQ+PHRleHQgY2xhc3M9InMiIHg9IjExMCIgeT0iMTI2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj50byBrbm93LCBhbmQgZm9yIHdob20/PC90ZXh0Pgo8cmVjdCBjbGFzcz0iYm94IiB4PSIyNDAiIHk9IjU1IiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjkwIiByeD0iNiIvPjx0ZXh0IGNsYXNzPSJ0IiB4PSIzMzAiIHk9Ijg1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCI+V2hhdCB0byBkZXRlY3Q8L3RleHQ+PHRleHQgY2xhc3M9InMiIHg9IjMzMCIgeT0iMTA4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5BbmltYWwgb3Igc2lnbiwgaXRzIHNpemUsPC90ZXh0Pjx0ZXh0IGNsYXNzPSJzIiB4PSIzMzAiIHk9IjEyNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+d2hlbiBpdCBjYW4gYmUgc2VlbjwvdGV4dD4KPHJlY3QgY2xhc3M9ImJveCIgeD0iNDYwIiB5PSI1NSIgd2lkdGg9IjE4MCIgaGVpZ2h0PSI5MCIgcng9IjYiLz48dGV4dCBjbGFzcz0idCIgeD0iNTUwIiB5PSI4NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9ImJvbGQiPlNlbnNvcjwvdGV4dD48dGV4dCBjbGFzcz0icyIgeD0iNTUwIiB5PSIxMDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkNhbWVyYSwgdGhlcm1hbCBjYW1lcmE8L3RleHQ+PHRleHQgY2xhc3M9InMiIHg9IjU1MCIgeT0iMTI2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5vciB0YWcgcmVjZWl2ZXI8L3RleHQ+CjxyZWN0IGNsYXNzPSJ3YXJuIiB4PSI2NjAiIHk9IjU1IiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjkwIiByeD0iNiIvPjx0ZXh0IGNsYXNzPSJ0IiB4PSI3NTAiIHk9IjgwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCI+QWx0aXR1ZGU8L3RleHQ+PHRleHQgY2xhc3M9InMiIHg9Ijc1MCIgeT0iMTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Mb3cgZW5vdWdoIHRvIGRldGVjdCw8L3RleHQ+PHRleHQgY2xhc3M9InMiIHg9Ijc1MCIgeT0iMTE3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5oaWdoIGVub3VnaCBub3QgdG8gZGlzdHVyYiw8L3RleHQ+PHRleHQgY2xhc3M9InMiIHg9Ijc1MCIgeT0iMTM0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5uZXZlciBhYm92ZSA0MDAgZnQ8L3RleHQ+CjxwYXRoIGNsYXNzPSJ3IiBkPSJNMjAwIDEwMEgyMzgiIG1hcmtlci1lbmQ9InVybCgjYSkiLz48cGF0aCBjbGFzcz0idyIgZD0iTTQyMCAxMDBINDU4IiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+PHBhdGggY2xhc3M9InciIGQ9Ik02NDAgMTAwSDY1OCIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8cGF0aCBjbGFzcz0idyIgZD0iTTc1MCAxNDVWMTg1SDExMFYyMjMiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHJlY3QgY2xhc3M9ImJveCIgeD0iMjAiIHk9IjIyNSIgd2lkdGg9IjE4MCIgaGVpZ2h0PSI5MCIgcng9IjYiLz48dGV4dCBjbGFzcz0idCIgeD0iMTEwIiB5PSIyNTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIj5Td2F0aCBhbmQgc3BhY2luZzwvdGV4dD48dGV4dCBjbGFzcz0icyIgeD0iMTEwIiB5PSIyNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkdyb3VuZCBzZWVuIGluIG9uZSBwYXNzLDwvdGV4dD48dGV4dCBjbGFzcz0icyIgeD0iMTEwIiB5PSIyOTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmRpc3RhbmNlIGJldHdlZW4gcGFzc2VzPC90ZXh0Pgo8cmVjdCBjbGFzcz0iYm94IiB4PSIyNDAiIHk9IjIyNSIgd2lkdGg9IjE4MCIgaGVpZ2h0PSI5MCIgcng9IjYiLz48dGV4dCBjbGFzcz0idCIgeD0iMzMwIiB5PSIyNTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIj5BcmVhIGFuZCB0aW1lPC90ZXh0Pjx0ZXh0IGNsYXNzPSJzIiB4PSIzMzAiIHk9IjI3OCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UGFzc2VzLCBkaXN0YW5jZSBmbG93biw8L3RleHQ+PHRleHQgY2xhc3M9InMiIHg9IjMzMCIgeT0iMjk2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5taW51dGVzIGluIHRoZSBhaXI8L3RleHQ+CjxyZWN0IGNsYXNzPSJib3giIHg9IjQ2MCIgeT0iMjI1IiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjkwIiByeD0iNiIvPjx0ZXh0IGNsYXNzPSJ0IiB4PSI1NTAiIHk9IjI1NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9ImJvbGQiPkJhdHRlcnkgYW5kIHdlaWdodDwvdGV4dD48dGV4dCBjbGFzcz0icyIgeD0iNTUwIiB5PSIyNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkVuZXJneSBmb3IgdGhlIGZsaWdodCw8L3RleHQ+PHRleHQgY2xhc3M9InMiIHg9IjU1MCIgeT0iMjk2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5wbHVzIHRoZSBwYXlsb2FkPC90ZXh0Pgo8cmVjdCBjbGFzcz0iYWNjIiB4PSI2NjAiIHk9IjIyNSIgd2lkdGg9IjE4MCIgaGVpZ2h0PSI5MCIgcng9IjYiLz48dGV4dCBjbGFzcz0idCIgeD0iNzUwIiB5PSIyNTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIj5BaXJjcmFmdDwvdGV4dD48dGV4dCBjbGFzcz0icyIgeD0iNzUwIiB5PSIyNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk1vdG9ycywgcHJvcGVsbGVyczwvdGV4dD48dGV4dCBjbGFzcz0icyIgeD0iNzUwIiB5PSIyOTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmFuZCBmcmFtZSwgc2l6ZWQgbGFzdDwvdGV4dD4KPHBhdGggY2xhc3M9InciIGQ9Ik0yMDAgMjcwSDIzOCIgbWFya2VyLWVuZD0idXJsKCNhKSIvPjxwYXRoIGNsYXNzPSJ3IiBkPSJNNDIwIDI3MEg0NTgiIG1hcmtlci1lbmQ9InVybCgjYSkiLz48cGF0aCBjbGFzcz0idyIgZD0iTTY0MCAyNzBINjU4IiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjwvZz4KPHRleHQgY2xhc3M9InMiIHg9IjIwIiB5PSIzNTAiPkJsdWUgYm94ZXMgYXJlIHdoZXJlIHlvdSBzdGFydCBhbmQgZmluaXNoLiBUaGUgcmVkIGJveCBpcyBzZXQgd2l0aCB0aGUgYmlvbG9naXN0LCBhbmQgaXQgaXMgdGhlIG9uZTwvdGV4dD4KPHRleHQgY2xhc3M9InMiIHg9IjIwIiB5PSIzNzAiPnlvdSBkbyBub3QgdHJhZGUgZm9yIGJldHRlciBkYXRhLiBNb2R1bGUgMCBmaWxscyB0aGUgdG9wIHJvdy4gTW9kdWxlcyAyIGFuZCAzIGZpbGwgdGhlIGJvdHRvbSByb3cuPC90ZXh0Pgo8L3N2Zz4K"></figure></p>
+<p>Start with the research question. "Are there deer here?" cannot be checked. "How many deer use this 12-hectare field at dusk in March?" can. A hectare, or ha, is a square 100 metres on each side.</p>
+<p>The question tells you <strong>what to detect</strong>: an animal or a sign of one, its size, and when it shows. That picks the <strong>sensor</strong>. A sensor is a device that turns something in the world into data. A visual camera sees a white bird on dark water. A thermal camera sees body heat against cold ground. A tag receiver hears a radio tag an animal already wears.</p>
+<p>The sensor and the animal set the <strong>altitude</strong>, which is height above the ground. Fly low and each pixel covers less ground, so you see more detail. The ground width of one pixel is the <strong>ground sample distance</strong>, or GSD. Fly low and you also frighten animals. The biologist sets the lowest height you may fly. The Federal Aviation Administration, or FAA, sets the highest: 400 feet above the ground (<a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.51">14 CFR 107.51</a>).</p>
+<p>Altitude sets the <strong>swath</strong>, the strip of ground seen in one pass. Swath and area set how many passes you fly, and so the flight time. Flight time sets the battery. Battery and payload set the weight. Weight sets the motors, propellers and frame. The <strong>payload</strong> is what the aircraft carries to do its job, here the sensor and its computer.</p>
+<p>So the aircraft is sized last. That is why you write the mission before you order parts.</p>
+<h2 id="session--block-a-diagnostic">Block A: Diagnostic</h2>
+<p>Eight probes, one for each gap the spec assumes. Each takes about three minutes. For each one, write your prediction first, then do it, then score yourself in <a href="#gap-map">gap-map.md</a>. Open the <a href="#tutor">tutor prompt</a> in an AI chat and let it run this block with you. It asks you to explain each result aloud.</p>
+<p>Score 0 if you could not start, 1 if you got part way or needed a hint, 2 if you did it and can say why it works. A low score is useful. It tells the course where to slow down.</p>
+<h3 id="session--bench-demo-one-voltage-reading">Bench demo: one voltage reading</h3>
+<p>Do this once before the probes, so the meter is not the thing being tested. Voltage is the push a battery gives to move electric charge. It is measured in volts, V.</p>
+<p><figure><img alt="Measuring the voltage of an AA cell" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgNDMwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idCI+Cjx0aXRsZSBpZD0idCI+TWVhc3VyaW5nIHRoZSB2b2x0YWdlIG9mIGFuIEFBIGNlbGwgd2l0aCBhIG11bHRpbWV0ZXI8L3RpdGxlPgo8c3R5bGU+dGV4dHtmb250LWZhbWlseTpIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZjtmaWxsOiMxYTFhMWF9LnR7Zm9udC1zaXplOjE1cHh9LnN7Zm9udC1zaXplOjEzcHh9Lmh7Zm9udC1zaXplOjE3cHg7Zm9udC13ZWlnaHQ6Ym9sZH0ud3tzdHJva2U6IzFhMWExYTtzdHJva2Utd2lkdGg6Mi41O2ZpbGw6bm9uZTtzdHJva2UtbGluZWNhcDpyb3VuZDtzdHJva2UtbGluZWpvaW46cm91bmR9LmJveHtmaWxsOiNmNGY2Zjg7c3Ryb2tlOiMxYTFhMWE7c3Ryb2tlLXdpZHRoOjJ9LnJlZHtzdHJva2U6I2MwMzkyYn0uYmxre3N0cm9rZTojMWExYTFhfS5kaW17c3Ryb2tlOiM1NTU7c3Ryb2tlLXdpZHRoOjEuMjtmaWxsOm5vbmV9LmZpbGxye2ZpbGw6I2MwMzkyYn0uYWNje2ZpbGw6I2RiZTlmNjtzdHJva2U6IzFhMWExYTtzdHJva2Utd2lkdGg6Mn0ud2FybntmaWxsOiNmZGVjZWE7c3Ryb2tlOiNjMDM5MmI7c3Ryb2tlLXdpZHRoOjJ9PC9zdHlsZT4KPHJlY3Qgd2lkdGg9Ijc2MCIgaGVpZ2h0PSI0MzAiIGZpbGw9IiNmZmYiLz4KPHRleHQgeD0iMjAiIHk9IjMwIiBjbGFzcz0iaCI+TWVhc3VyaW5nIERDIHZvbHRhZ2UgYWNyb3NzIG9uZSBBQSBjZWxsPC90ZXh0Pgo8IS0tIG1ldGVyIC0tPgo8cmVjdCBjbGFzcz0iYm94IiB4PSI0MCIgeT0iNjAiIHdpZHRoPSIyMTAiIGhlaWdodD0iMzAwIiByeD0iMTQiLz4KPHJlY3QgeD0iNjUiIHk9IjgwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjYwIiByeD0iNCIgZmlsbD0iI2RmZThkOCIgc3Ryb2tlPSIjMWExYTFhIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIxNDUiIHk9IjEyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3R5bGU9ImZvbnQtc2l6ZTozMHB4O2ZvbnQtZmFtaWx5Om1vbm9zcGFjZSI+MS41OCBWPC90ZXh0Pgo8Y2lyY2xlIGNsYXNzPSJ3IiBjeD0iMTQ1IiBjeT0iMjA1IiByPSI0MiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGNsYXNzPSJ3IiBzdHJva2Utd2lkdGg9IjUiIGQ9Ik0xNDUgMjA1TDE0NSAxNzAiLz4KPHRleHQgY2xhc3M9InMiIHg9IjE0NSIgeT0iMTU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCI+ViB3aXRoIGEgc3RyYWlnaHQgbGluZTwvdGV4dD4KPGNpcmNsZSBjeD0iOTUiIGN5PSIzMjAiIHI9IjEzIiBmaWxsPSIjMWExYTFhIi8+PHRleHQgY2xhc3M9InMiIHg9Ijk1IiB5PSIyOTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkNPTTwvdGV4dD4KPGNpcmNsZSBjeD0iMTk1IiBjeT0iMzIwIiByPSIxMyIgY2xhc3M9ImZpbGxyIi8+PHRleHQgY2xhc3M9InMiIHg9IjE5NSIgeT0iMjk2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5WPC90ZXh0Pgo8IS0tIGxlYWRzIC0tPgo8cGF0aCBjbGFzcz0idyBibGsiIHN0cm9rZS13aWR0aD0iNCIgZD0iTTk1IDMzM0M5NSA0MTAgMzAwIDQwMCA0NDAgNDAwQzUyMCA0MDAgNTIwIDMyNSA1NDggMzI1Ii8+CjxwYXRoIGNsYXNzPSJ3IHJlZCIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMTk1IDMzM0MxOTUgMzYyIDI2MCAzNjAgNDAwIDM2MEM1MDAgMzYwIDQ3MCAyNjggNTQwIDI2OEg3MDBDNzM1IDI2OCA3MzUgMzI1IDcwMCAzMjUiLz4KPCEtLSBjZWxsIC0tPgo8cmVjdCB4PSI1NDgiIHk9IjMwMCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSI1MCIgcng9IjYiIGZpbGw9IiNmMGMzNmQiIHN0cm9rZT0iIzFhMWExYSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iNjg4IiB5PSIzMTUiIHdpZHRoPSIxMCIgaGVpZ2h0PSIyMCIgZmlsbD0iIzk5OSIgc3Ryb2tlPSIjMWExYTFhIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgY2xhc3M9InQiIHg9IjYxOCIgeT0iMzMxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5BQSBjZWxsPC90ZXh0Pjx0ZXh0IGNsYXNzPSJ0IiB4PSI1NTYiIHk9IjI5MiI+4oiSPC90ZXh0Pjx0ZXh0IGNsYXNzPSJ0IiB4PSI2NzIiIHk9IjI5MiI+KzwvdGV4dD4KPCEtLSBjYWxsb3V0cyAtLT4KPHRleHQgY2xhc3M9InMiIHg9IjI5MCIgeT0iNzUiPjEuIEJsYWNrIGxlYWQgaW4gQ09NLiBSZWQgbGVhZCBpbiB0aGUgc29ja2V0IG1hcmtlZCBWLjwvdGV4dD4KPHRleHQgY2xhc3M9InMiIHg9IjI5MCIgeT0iMTAwIj4yLiBUdXJuIHRoZSBkaWFsIHRvIFYgd2l0aCBhIHN0cmFpZ2h0IGxpbmUgKERDIHZvbHRzKS48L3RleHQ+Cjx0ZXh0IGNsYXNzPSJzIiB4PSIyOTAiIHk9IjEyNSI+My4gQmxhY2sgcHJvYmUgb24gdGhlIGZsYXQgZW5kICjiiJIpLiBSZWQgcHJvYmUgb24gdGhlIGJ1dHRvbiBlbmQgKCspLjwvdGV4dD4KPHRleHQgY2xhc3M9InMiIHg9IjI5MCIgeT0iMTUwIj40LiBSZWFkIHRoZSBkaXNwbGF5LiBTd2FwIHRoZSBwcm9iZXMgYW5kIHJlYWQgaXQgYWdhaW4uPC90ZXh0Pgo8dGV4dCBjbGFzcz0icyIgeD0iMjkwIiB5PSIxOTUiPlRoZSByZWQgbGVhZCBuZXZlciBnb2VzIGluIHRoZSBzb2NrZXQgbWFya2VkIEEgb3IgMTBBIGZvciB0aGlzLjwvdGV4dD4KPHRleHQgY2xhc3M9InMiIHg9IjI5MCIgeT0iMjE1Ij5UaGF0IHNvY2tldCBpcyBmb3IgY3VycmVudCwgYW5kIGl0IHdvdWxkIHNob3J0IHRoZSBjZWxsLjwvdGV4dD4KPC9zdmc+Cg=="></figure></p>
+<ol>
+<li>Put the black lead in the socket marked COM. Put the red lead in the socket marked V.</li>
+<li>Turn the dial to V with a straight line beside it. That is DC volts. DC, or direct current, flows one way, as from a battery.</li>
+<li>Touch the black probe to the flat end of the AA battery and the red probe to the button end.</li>
+<li>Read the display. A fresh alkaline AA reads about 1.5 to 1.6 V.</li>
+<li>Swap the probes and read it again.</li>
+</ol>
+<h3 id="session--probe-1-electrical-fundamentals">Probe 1: Electrical fundamentals</h3>
+<ol>
+<li>Read the label on the VEX IQ battery. Write the voltage you expect to measure.</li>
+<li>Measure it across the two outer contacts. Write the reading.</li>
+<li>Without looking anything up: a motor draws 10 amps from a 16-volt battery. How much power is that, and in what unit?</li>
+<li>Say why the reading in step 2 differs from the label.</li>
+</ol>
+<h3 id="session--probe-2-schematics-and-harness-building">Probe 2: Schematics and harness building</h3>
+<p>A schematic is a drawing of a circuit that uses symbols for parts and lines for wires.</p>
+<p><figure><img alt="Probe 2 schematic" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgMzgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idCI+Cjx0aXRsZSBpZD0idCI+U2NoZW1hdGljIGZvciB0aGUgZGlhZ25vc3RpYzogYSBiYXR0ZXJ5LCBhIGZ1c2UsIGEgc3dpdGNoIGFuZCB0d28gbG9hZHM8L3RpdGxlPgo8c3R5bGU+dGV4dHtmb250LWZhbWlseTpIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZjtmaWxsOiMxYTFhMWF9LnR7Zm9udC1zaXplOjE1cHh9LnN7Zm9udC1zaXplOjEzcHh9Lmh7Zm9udC1zaXplOjE3cHg7Zm9udC13ZWlnaHQ6Ym9sZH0ud3tzdHJva2U6IzFhMWExYTtzdHJva2Utd2lkdGg6Mi41O2ZpbGw6bm9uZTtzdHJva2UtbGluZWNhcDpyb3VuZDtzdHJva2UtbGluZWpvaW46cm91bmR9LmJveHtmaWxsOiNmNGY2Zjg7c3Ryb2tlOiMxYTFhMWE7c3Ryb2tlLXdpZHRoOjJ9LnJlZHtzdHJva2U6I2MwMzkyYn0uYmxre3N0cm9rZTojMWExYTFhfS5kaW17c3Ryb2tlOiM1NTU7c3Ryb2tlLXdpZHRoOjEuMjtmaWxsOm5vbmV9LmZpbGxye2ZpbGw6I2MwMzkyYn0uYWNje2ZpbGw6I2RiZTlmNjtzdHJva2U6IzFhMWExYTtzdHJva2Utd2lkdGg6Mn0ud2FybntmaWxsOiNmZGVjZWE7c3Ryb2tlOiNjMDM5MmI7c3Ryb2tlLXdpZHRoOjJ9PC9zdHlsZT4KPHJlY3Qgd2lkdGg9IjcyMCIgaGVpZ2h0PSIzODAiIGZpbGw9IiNmZmYiLz4KPHRleHQgeD0iMjAiIHk9IjMwIiBjbGFzcz0iaCI+UHJvYmUgMiBzY2hlbWF0aWM8L3RleHQ+CjwhLS0gYmF0dGVyeSAtLT4KPHBhdGggY2xhc3M9InciIGQ9Ik0xMDAgOTBWMTY1Ii8+PHBhdGggY2xhc3M9InciIGQ9Ik03MCAxNjVIMTMwIi8+PHBhdGggY2xhc3M9InciIHN0cm9rZS13aWR0aD0iNSIgZD0iTTg1IDE4MEgxMTUiLz48cGF0aCBjbGFzcz0idyIgZD0iTTcwIDE5NUgxMzAiLz48cGF0aCBjbGFzcz0idyIgc3Ryb2tlLXdpZHRoPSI1IiBkPSJNODUgMjEwSDExNSIvPjxwYXRoIGNsYXNzPSJ3IiBkPSJNMTAwIDIxMFYzMDAiLz4KPHRleHQgY2xhc3M9InQiIHg9IjIwIiB5PSIxODIiPkJUMTwvdGV4dD48dGV4dCBjbGFzcz0icyIgeD0iMjAiIHk9IjIwMCI+MTIgVjwvdGV4dD48dGV4dCBjbGFzcz0idCIgeD0iMTQwIiB5PSIxNjIiPis8L3RleHQ+CjwhLS0gdG9wIHJhaWw6IGZ1c2UgLS0+CjxwYXRoIGNsYXNzPSJ3IiBkPSJNMTAwIDkwSDE5MCIvPjxyZWN0IGNsYXNzPSJ3IiB4PSIxOTAiIHk9Ijc4IiB3aWR0aD0iNzAiIGhlaWdodD0iMjQiLz48cGF0aCBjbGFzcz0idyIgZD0iTTE5MCA5MEgyNjAiLz48dGV4dCBjbGFzcz0idCIgeD0iMjI1IiB5PSI2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RjE8L3RleHQ+PHRleHQgY2xhc3M9InMiIHg9IjIyNSIgeT0iMTIyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj41IEE8L3RleHQ+CjwhLS0gc3dpdGNoIC0tPgo8cGF0aCBjbGFzcz0idyIgZD0iTTI2MCA5MEgzMjAiLz48Y2lyY2xlIGN4PSIzMjAiIGN5PSI5MCIgcj0iNCIgZmlsbD0iIzFhMWExYSIvPjxwYXRoIGNsYXNzPSJ3IiBkPSJNMzIwIDkwTDM3OCA2MiIvPjxjaXJjbGUgY3g9IjM4NSIgY3k9IjkwIiByPSI0IiBmaWxsPSIjMWExYTFhIi8+PHRleHQgY2xhc3M9InQiIHg9IjM1MiIgeT0iNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlMxPC90ZXh0Pgo8cGF0aCBjbGFzcz0idyIgZD0iTTM4NSA5MEg2MjAiLz4KPCEtLSBub2RlIEEgLS0+CjxjaXJjbGUgY3g9IjQ3MCIgY3k9IjkwIiByPSI1IiBmaWxsPSIjMWExYTFhIi8+PHRleHQgY2xhc3M9InQiIHg9IjQ3MCIgeT0iNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkE8L3RleHQ+CjwhLS0gbGFtcCBicmFuY2ggLS0+CjxwYXRoIGNsYXNzPSJ3IiBkPSJNNDcwIDkwVjE2NSIvPjxjaXJjbGUgY2xhc3M9InciIGN4PSI0NzAiIGN5PSIxOTUiIHI9IjMwIi8+PHBhdGggY2xhc3M9InciIGQ9Ik00NDkgMTc0TDQ5MSAyMTZNNDkxIDE3NEw0NDkgMjE2Ii8+PHBhdGggY2xhc3M9InciIGQ9Ik00NzAgMjI1VjMwMCIvPjx0ZXh0IGNsYXNzPSJ0IiB4PSI0MDUiIHk9IjE5MCI+RFMxPC90ZXh0Pjx0ZXh0IGNsYXNzPSJzIiB4PSIzOTgiIHk9IjIwOCI+bGFtcDwvdGV4dD4KPCEtLSBtb3RvciBicmFuY2ggLS0+CjxwYXRoIGNsYXNzPSJ3IiBkPSJNNjIwIDkwVjE2NSIvPjxjaXJjbGUgY2xhc3M9InciIGN4PSI2MjAiIGN5PSIxOTUiIHI9IjMwIi8+PHRleHQgeD0iNjIwIiB5PSIyMDMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0eWxlPSJmb250LXNpemU6MjRweDtmb250LXdlaWdodDpib2xkIj5NPC90ZXh0PjxwYXRoIGNsYXNzPSJ3IiBkPSJNNjIwIDIyNVYzMDAiLz48dGV4dCBjbGFzcz0idCIgeD0iNjYyIiB5PSIxOTAiPk0xPC90ZXh0Pjx0ZXh0IGNsYXNzPSJzIiB4PSI2NjIiIHk9IjIwOCI+bW90b3I8L3RleHQ+CjwhLS0gYm90dG9tIHJhaWwgLS0+CjxwYXRoIGNsYXNzPSJ3IiBkPSJNMTAwIDMwMEg2MjAiLz48Y2lyY2xlIGN4PSI0NzAiIGN5PSIzMDAiIHI9IjUiIGZpbGw9IiMxYTFhMWEiLz48dGV4dCBjbGFzcz0idCIgeD0iNDcwIiB5PSIzMjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkI8L3RleHQ+Cjx0ZXh0IGNsYXNzPSJzIiB4PSIyMCIgeT0iMzU4Ij5BIGRvdCBpcyBhIGpvaW50LiBUaGUgc3dpdGNoIFMxIGlzIGRyYXduIG9wZW4uPC90ZXh0Pgo8L3N2Zz4K"></figure></p>
+<ol>
+<li>Name each part: BT1, F1, S1, DS1, M1.</li>
+<li>Trace with your finger the path the current takes when S1 is closed.</li>
+<li>F1 opens. What stops working?</li>
+<li>The wire to DS1 breaks at point A. What still works?</li>
+<li>You need to join two wires so the joint survives vibration. Say how you would do it and how you would check it.</li>
+</ol>
+<h3 id="session--probe-3-sensors-and-payloads">Probe 3: Sensors and payloads</h3>
+<ol>
+<li>Your phone knows which way is up, where it is and roughly how high it is. Name the sensor behind each one.</li>
+<li>You must count deer in a field at dusk. Pick a sensor and say why. Say what would fool it.</li>
+<li>Hold your phone flat and take a photo of the floor from 1 metre. Measure how wide a strip of floor the photo covers. Predict the width from 2 metres, then check.</li>
+</ol>
+<h3 id="session--probe-4-propulsion-and-structures">Probe 4: Propulsion and structures</h3>
+<ol>
+<li>An aircraft with four motors weighs 2 kilograms ready to fly. How much must each motor lift for it to hover?</li>
+<li>Why would you want each motor to be able to lift about twice that?</li>
+<li>Hold the VEX IQ motor. Name one thing you would need to know about a motor before trusting it to lift your aircraft.</li>
+<li>Pick up any plastic beam from the kit. Say where it will break if you bend it, and why there.</li>
+</ol>
+<h3 id="session--probe-5-flight-control-and-autonomy">Probe 5: Flight control and autonomy</h3>
+<p>An autopilot is the computer that keeps an aircraft level and flies it along a planned route.</p>
+<ol>
+<li>A gust tips a four-motor aircraft to the left. Say what happens, step by step, between the tip and the correction.</li>
+<li>The radio link drops when the aircraft is 200 metres away. What should the aircraft do? What should it never do?</li>
+<li>You have written code that changes the route when the camera sees an animal. What do you test before that code flies?</li>
+</ol>
+<h3 id="session--probe-6-aerospace-build-and-test-practice">Probe 6: Aerospace build and test practice</h3>
+<ol>
+<li>You tightened 16 screws on a frame. How can another person know, a week later, that all 16 are tight?</li>
+<li>A wire you fitted fails in flight. What record would let you find every other wire from the same batch?</li>
+<li>Your aircraft is built and has never been powered. List the tests you would run before a full survey flight, in order.</li>
+</ol>
+<h3 id="session--probe-7-field-science-method">Probe 7: Field science method</h3>
+<ol>
+<li>Turn "are there herons at the pond?" into a question a count can answer.</li>
+<li>You count 40 birds from the air. Name two ways that number could be wrong.</li>
+<li>Name two signs that an animal has noticed the aircraft and is bothered by it.</li>
+<li>Who decides how low you may fly over a nest?</li>
+</ol>
+<h3 id="session--probe-8-flight-rules">Probe 8: Flight rules</h3>
+<ol>
+<li>You will fly for a research partner, not for fun. Which FAA certificate do you need?</li>
+<li>How high may you fly?</li>
+<li>May you launch in a national park? In a national wildlife refuge?</li>
+<li>Name two things that must be true of the aircraft itself before it flies outdoors.</li>
+</ol>
+<p>Check your answers to probe 8 against <a href="#session--flight-rules-and-where-you-may-not-fly">Flight rules</a> below.</p>
+<h2 id="session--block-b-bench">Block B: Bench</h2>
+<p>You set up the place where the aircraft gets built. Design rule 2 limits you to 24 volts DC, and it requires a written procedure for lithium batteries. Both start here.</p>
+<p><figure><img alt="Bench layout with three zones" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idCI+Cjx0aXRsZSBpZD0idCI+QmVuY2ggbGF5b3V0IHdpdGggdGhyZWUgem9uZXM8L3RpdGxlPgo8c3R5bGU+dGV4dHtmb250LWZhbWlseTpIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZjtmaWxsOiMxYTFhMWF9LnR7Zm9udC1zaXplOjE1cHh9LnN7Zm9udC1zaXplOjEzcHh9Lmh7Zm9udC1zaXplOjE3cHg7Zm9udC13ZWlnaHQ6Ym9sZH0ud3tzdHJva2U6IzFhMWExYTtzdHJva2Utd2lkdGg6Mi41O2ZpbGw6bm9uZTtzdHJva2UtbGluZWNhcDpyb3VuZDtzdHJva2UtbGluZWpvaW46cm91bmR9LmJveHtmaWxsOiNmNGY2Zjg7c3Ryb2tlOiMxYTFhMWE7c3Ryb2tlLXdpZHRoOjJ9LnJlZHtzdHJva2U6I2MwMzkyYn0uYmxre3N0cm9rZTojMWExYTFhfS5kaW17c3Ryb2tlOiM1NTU7c3Ryb2tlLXdpZHRoOjEuMjtmaWxsOm5vbmV9LmZpbGxye2ZpbGw6I2MwMzkyYn0uYWNje2ZpbGw6I2RiZTlmNjtzdHJva2U6IzFhMWExYTtzdHJva2Utd2lkdGg6Mn0ud2FybntmaWxsOiNmZGVjZWE7c3Ryb2tlOiNjMDM5MmI7c3Ryb2tlLXdpZHRoOjJ9PC9zdHlsZT4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmZmYiLz4KPHRleHQgeD0iMjAiIHk9IjMwIiBjbGFzcz0iaCI+QmVuY2ggbGF5b3V0LCBzZWVuIGZyb20gYWJvdmU8L3RleHQ+CjxyZWN0IGNsYXNzPSJib3giIHg9IjIwIiB5PSI1MCIgd2lkdGg9IjUwMCIgaGVpZ2h0PSIyNTAiIHJ4PSI2Ii8+PHRleHQgY2xhc3M9InQiIHg9IjM1IiB5PSI3NSIgZm9udC13ZWlnaHQ9ImJvbGQiPldvcmsgem9uZTwvdGV4dD4KPHJlY3QgeD0iMTUwIiB5PSIxMjAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMTUwIiByeD0iNiIgZmlsbD0iI2RiZTlmNiIgc3Ryb2tlPSIjMWExYTFhIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IGNsYXNzPSJzIiB4PSIyNzAiIHk9IjE5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+aGVhdC1wcm9vZiBtYXQ8L3RleHQ+PHRleHQgY2xhc3M9InMiIHg9IjI3MCIgeT0iMjA4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5hbGwgcG93ZXJlZCB3b3JrIGhhcHBlbnMgaGVyZTwvdGV4dD4KPHJlY3QgeD0iNDAiIHk9IjEyMCIgd2lkdGg9IjkwIiBoZWlnaHQ9IjE1MCIgcng9IjYiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzFhMWExYSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCBjbGFzcz0icyIgeD0iODUiIHk9IjE4NSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+cG93ZXI8L3RleHQ+PHRleHQgY2xhc3M9InMiIHg9Ijg1IiB5PSIyMDMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnN1cHBseSw8L3RleHQ+PHRleHQgY2xhc3M9InMiIHg9Ijg1IiB5PSIyMjEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPm1ldGVyPC90ZXh0Pgo8cmVjdCB4PSI0MTAiIHk9IjEyMCIgd2lkdGg9IjkwIiBoZWlnaHQ9IjE1MCIgcng9IjYiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzFhMWExYSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCBjbGFzcz0icyIgeD0iNDU1IiB5PSIxODUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnNvbGRlcmluZzwvdGV4dD48dGV4dCBjbGFzcz0icyIgeD0iNDU1IiB5PSIyMDMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmlyb24gaW48L3RleHQ+PHRleHQgY2xhc3M9InMiIHg9IjQ1NSIgeT0iMjIxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5pdHMgc3RhbmQ8L3RleHQ+Cjx0ZXh0IGNsYXNzPSJzIiB4PSIzNSIgeT0iOTUiPkdvb2QgbGlnaHQuIE5vdGhpbmcgdGhhdCBidXJucyB3aXRoaW4gcmVhY2ggb2YgdGhlIGlyb24uIFNhZmV0eSBnbGFzc2VzIGhhbmcgaGVyZS48L3RleHQ+CjxyZWN0IGNsYXNzPSJ3YXJuIiB4PSI1NjAiIHk9IjUwIiB3aWR0aD0iMjIwIiBoZWlnaHQ9IjE1MCIgcng9IjYiLz48dGV4dCBjbGFzcz0idCIgeD0iNTc1IiB5PSI3NSIgZm9udC13ZWlnaHQ9ImJvbGQiPkNoYXJnaW5nIHpvbmU8L3RleHQ+Cjx0ZXh0IGNsYXNzPSJzIiB4PSI1NzUiIHk9IjEwMCI+QmFyZSwgaGFyZCwgbm9uLWJ1cm5pbmcgc3VyZmFjZS48L3RleHQ+PHRleHQgY2xhc3M9InMiIHg9IjU3NSIgeT0iMTIwIj5DaGFyZ2VyIGFuZCBvbmUgYmF0dGVyeSBvbmx5LjwvdGV4dD48dGV4dCBjbGFzcz0icyIgeD0iNTc1IiB5PSIxNDAiPk5vdGhpbmcgYWJvdmUgb3IgYmVzaWRlIGl0PC90ZXh0Pjx0ZXh0IGNsYXNzPSJzIiB4PSI1NzUiIHk9IjE1OCI+dGhhdCBjYW4gY2F0Y2ggZmlyZS48L3RleHQ+PHRleHQgY2xhc3M9InMiIHg9IjU3NSIgeT0iMTgwIj5Zb3UgY2FuIHNlZSBpdCBmcm9tIHRoZSBiZW5jaC48L3RleHQ+CjxyZWN0IGNsYXNzPSJ3YXJuIiB4PSI1NjAiIHk9IjIyMCIgd2lkdGg9IjIyMCIgaGVpZ2h0PSI4MCIgcng9IjYiLz48dGV4dCBjbGFzcz0idCIgeD0iNTc1IiB5PSIyNDUiIGZvbnQtd2VpZ2h0PSJib2xkIj5CYXR0ZXJ5IHN0b3JhZ2U8L3RleHQ+PHRleHQgY2xhc3M9InMiIHg9IjU3NSIgeT0iMjY4Ij5NZXRhbCBib3gsIGxpZCByZXN0aW5nIHNodXQsPC90ZXh0Pjx0ZXh0IGNsYXNzPSJzIiB4PSI1NzUiIHk9IjI4NiI+b24gYSBmbG9vciB0aGF0IHdpbGwgbm90IGJ1cm4uPC90ZXh0Pgo8cmVjdCB4PSIyMCIgeT0iMzIwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjUwIiByeD0iNiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzAzOTJiIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCBjbGFzcz0icyIgeD0iOTUiIHk9IjM1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+ZmlyZSBleHRpbmd1aXNoZXI8L3RleHQ+Cjx0ZXh0IGNsYXNzPSJzIiB4PSIxOTAiIHk9IjM0MCI+VGhlIGV4dGluZ3Vpc2hlciBzaXRzIGJldHdlZW4geW91IGFuZCB0aGUgZG9vciwgc28geW91PC90ZXh0Pjx0ZXh0IGNsYXNzPSJzIiB4PSIxOTAiIHk9IjM2MCI+bmV2ZXIgcmVhY2ggcGFzdCBhIGZpcmUgdG8gZ2V0IGl0LiBLZWVwIHRoZSBwYXRoIHRvIHRoZSBkb29yIGNsZWFyLjwvdGV4dD4KPC9zdmc+Cg=="></figure></p>
+<ol>
+<li>Choose the room. You need a table about 1.5 metres wide, a wall socket, good light and a door you can reach.</li>
+<li>Mark a work zone. All powered work happens on a heat-proof mat in the middle of it.</li>
+<li>Mark a charging zone. It is a bare, hard surface that will not burn, with nothing above or beside it that can. You must be able to see it from the bench.</li>
+<li>Choose where the battery storage box will sit. It is a metal box on a floor that will not burn.</li>
+<li>Choose where the fire extinguisher will hang. Put it between the bench and the door.</li>
+<li>Measure the table and each zone. Sketch the layout with the measurements.</li>
+<li>Fill in the blanks in the <a href="#battery">battery procedure</a>. Read it aloud once. Sign it.</li>
+<li>Read the <a href="#safety-check">safety check</a>. Every powered session from Module 1 on starts with it.</li>
+<li>List the fabrication tools you can use: 3D printer, laser cutter, composite supplies, and where each one is. Composite means cloth such as carbon fibre set in hard resin.</li>
+<li>Photograph the bench.</li>
+</ol>
+<p><strong>Definition of done:</strong> the sketch has measurements, the battery procedure is signed, and the photo shows the three zones. Record the bench location and the fabrication tools in <a href="#progress">PROGRESS.md</a>.</p>
+<h2 id="session--block-c-mission">Block C: Mission</h2>
+<p>This is the build task. You write the first draft of the mission requirements.</p>
+<h3 id="session--bench-demo-size-a-survey-in-software">Bench demo: size a survey in software</h3>
+<p>A <strong>transect</strong> is one straight pass over the survey area. <strong>Sidelap</strong> is the share of each strip that the next pass sees again.</p>
+<p><figure><img alt="Swath, transect spacing and sidelap" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDMwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idCI+Cjx0aXRsZSBpZD0idCI+U3dhdGgsIHRyYW5zZWN0IHNwYWNpbmcgYW5kIHNpZGVsYXA8L3RpdGxlPgo8c3R5bGU+dGV4dHtmb250LWZhbWlseTpIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZjtmaWxsOiMxYTFhMWF9LnR7Zm9udC1zaXplOjE1cHh9LnN7Zm9udC1zaXplOjEzcHh9Lmh7Zm9udC1zaXplOjE3cHg7Zm9udC13ZWlnaHQ6Ym9sZH0ud3tzdHJva2U6IzFhMWExYTtzdHJva2Utd2lkdGg6Mi41O2ZpbGw6bm9uZTtzdHJva2UtbGluZWNhcDpyb3VuZDtzdHJva2UtbGluZWpvaW46cm91bmR9LmJveHtmaWxsOiNmNGY2Zjg7c3Ryb2tlOiMxYTFhMWE7c3Ryb2tlLXdpZHRoOjJ9LnJlZHtzdHJva2U6I2MwMzkyYn0uYmxre3N0cm9rZTojMWExYTFhfS5kaW17c3Ryb2tlOiM1NTU7c3Ryb2tlLXdpZHRoOjEuMjtmaWxsOm5vbmV9LmZpbGxye2ZpbGw6I2MwMzkyYn0uYWNje2ZpbGw6I2RiZTlmNjtzdHJva2U6IzFhMWExYTtzdHJva2Utd2lkdGg6Mn0ud2FybntmaWxsOiNmZGVjZWE7c3Ryb2tlOiNjMDM5MmI7c3Ryb2tlLXdpZHRoOjJ9PC9zdHlsZT48ZGVmcz48bWFya2VyIGlkPSJhIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCAwTDEwIDVMMCAxMHoiIGZpbGw9IiMxYTFhMWEiLz48L21hcmtlcj48bWFya2VyIGlkPSJkIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI2IiBtYXJrZXJIZWlnaHQ9IjYiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCAwTDEwIDVMMCAxMHoiIGZpbGw9IiM1NTUiLz48L21hcmtlcj48L2RlZnM+CjxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNDMwIiBmaWxsPSIjZmZmIi8+Cjx0ZXh0IHg9IjIwIiB5PSIzMCIgY2xhc3M9ImgiPlNpZGUgdmlldzogb25lIHBhc3M8L3RleHQ+PHRleHQgeD0iNDIwIiB5PSIzMCIgY2xhc3M9ImgiPlRvcCB2aWV3OiBmb3VyIHRyYW5zZWN0czwvdGV4dD4KPCEtLSBzaWRlIHZpZXcgLS0+CjxwYXRoIGNsYXNzPSJ3IiBkPSJNMzAgMzMwSDM4MCIvPjxwYXRoIGQ9Ik0yMDUgOTBMODUgMzMwSDMyNXoiIGZpbGw9IiNkYmU5ZjYiIHN0cm9rZT0iIzFhMWExYSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHJlY3QgeD0iMTgwIiB5PSI3MiIgd2lkdGg9IjUwIiBoZWlnaHQ9IjE0IiByeD0iMyIgZmlsbD0iIzFhMWExYSIvPjxwYXRoIGNsYXNzPSJ3IiBkPSJNMTYwIDcySDI1MCIvPjxjaXJjbGUgY3g9IjE2MCIgY3k9IjcyIiByPSIzIi8+PGNpcmNsZSBjeD0iMjUwIiBjeT0iNzIiIHI9IjMiLz48dGV4dCBjbGFzcz0icyIgeD0iMjYyIiB5PSI3OCI+YWlyY3JhZnQ8L3RleHQ+CjxwYXRoIGNsYXNzPSJkaW0iIGQ9Ik01NSA5MlYzMjgiIG1hcmtlci1zdGFydD0idXJsKCNkKSIgbWFya2VyLWVuZD0idXJsKCNkKSIvPjx0ZXh0IGNsYXNzPSJzIiB4PSI0MiIgeT0iMjE1IiB0cmFuc2Zvcm09InJvdGF0ZSgtOTAgNDIgMjE1KSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+YWx0aXR1ZGU8L3RleHQ+CjxwYXRoIGNsYXNzPSJkaW0iIGQ9Ik04NyAzNTBIMzIzIiBtYXJrZXItc3RhcnQ9InVybCgjZCkiIG1hcmtlci1lbmQ9InVybCgjZCkiLz48dGV4dCBjbGFzcz0icyIgeD0iMjA1IiB5PSIzNzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnN3YXRoOiBncm91bmQgc2VlbiBpbiBvbmUgcGFzczwvdGV4dD4KPHBhdGggY2xhc3M9ImRpbSIgZD0iTTE4NSAxMzBBNDUgNDUgMCAwIDAgMjI1IDEzMCIvPjx0ZXh0IGNsYXNzPSJzIiB4PSIyMDUiIHk9IjE2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+ZmllbGQgb2Y8L3RleHQ+PHRleHQgY2xhc3M9InMiIHg9IjIwNSIgeT0iMTc2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj52aWV3PC90ZXh0Pgo8dGV4dCBjbGFzcz0icyIgeD0iMzAiIHk9IjQwMCI+SGlnaGVyIGFsdGl0dWRlIGdpdmVzIGEgd2lkZXIgc3dhdGggYW5kPC90ZXh0Pjx0ZXh0IGNsYXNzPSJzIiB4PSIzMCIgeT0iNDE4Ij5sZXNzIGRldGFpbCBpbiBlYWNoIHBpeGVsLjwvdGV4dD4KPCEtLSB0b3AgdmlldyAtLT4KPHJlY3QgeD0iNDMwIiB5PSI2MCIgd2lkdGg9IjMzMCIgaGVpZ2h0PSIyOTAiIGZpbGw9IiNmNGY2ZjgiIHN0cm9rZT0iIzFhMWExYSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjQ0MCIgeT0iNjAiIHdpZHRoPSI5MCIgaGVpZ2h0PSIyOTAiIGZpbGw9IiM1YjliZDUiIGZpbGwtb3BhY2l0eT0iLjMiLz48cmVjdCB4PSI1MDUiIHk9IjYwIiB3aWR0aD0iOTAiIGhlaWdodD0iMjkwIiBmaWxsPSIjNWI5YmQ1IiBmaWxsLW9wYWNpdHk9Ii4zIi8+PHJlY3QgeD0iNTcwIiB5PSI2MCIgd2lkdGg9IjkwIiBoZWlnaHQ9IjI5MCIgZmlsbD0iIzViOWJkNSIgZmlsbC1vcGFjaXR5PSIuMyIvPjxyZWN0IHg9IjYzNSIgeT0iNjAiIHdpZHRoPSI5MCIgaGVpZ2h0PSIyOTAiIGZpbGw9IiM1YjliZDUiIGZpbGwtb3BhY2l0eT0iLjMiLz4KPHBhdGggY2xhc3M9InciIGQ9Ik00ODUgMzQwVjc1QTMyLjUgMzIuNSAwIDAgMSA1NTAgNzVWMzM1QTMyLjUgMzIuNSAwIDAgMCA2MTUgMzM1Vjc1QTMyLjUgMzIuNSAwIDAgMSA2ODAgNzVWMzQwIiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxwYXRoIGNsYXNzPSJkaW0iIGQ9Ik00ODcgMzc1SDU0OCIgbWFya2VyLXN0YXJ0PSJ1cmwoI2QpIiBtYXJrZXItZW5kPSJ1cmwoI2QpIi8+PHRleHQgY2xhc3M9InMiIHg9IjUxNyIgeT0iMzk1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5zcGFjaW5nPC90ZXh0Pgo8cGF0aCBjbGFzcz0iZGltIiBkPSJNNTcyIDM3NUg1OTMiIG1hcmtlci1zdGFydD0idXJsKCNkKSIgbWFya2VyLWVuZD0idXJsKCNkKSIvPjx0ZXh0IGNsYXNzPSJzIiB4PSI2MDAiIHk9IjM5NSI+c2lkZWxhcDogc2hhcmVkIHN0cmlwPC90ZXh0Pgo8dGV4dCBjbGFzcz0icyIgeD0iNDMwIiB5PSI0MTgiPlNwYWNpbmcgPSBzd2F0aCDDlyAoMSDiiJIgc2lkZWxhcCkuPC90ZXh0Pgo8L3N2Zz4K"></figure></p>
+<ol>
+<li>Open a terminal in <code>course/module-0/starter</code>.</li>
+<li>Run the checks: <code>python3 mission_sizing.py --self-test</code></li>
+<li>Predict before you run it: for a 10 ha square at 40 m with a camera that sees 66 degrees across, how many transects?</li>
+<li>Run it:</li>
+</ol>
+<p><code>python3 mission_sizing.py --area-ha 10 --altitude-m 40 --hfov-deg 66 --image-width-px 4608 --speed-ms 5</code></p>
+<ol>
+<li>Read each line of the output against the diagram. The run above gives a 52 m swath, 9 transects and about 14 minutes.</li>
+<li>Halve the altitude and run it again. Say what changed and why.</li>
+</ol>
+<p>The battery flight time in the script is a guess of 15 minutes. Module 3 replaces it with a number you measure. The Performance Designer in this repository's web app estimates flight time from a parts choice, and it is a fair place to explore before then.</p>
+<h3 id="session--build-task-draft-the-mission-requirements">Build task: draft the mission requirements</h3>
+<p>Open <a href="#mission">mission-requirements.md</a>.</p>
+<ol>
+<li>Write the research question as one sentence that a count or a map could answer. If you have no partner yet, write your best candidate and mark it as a candidate.</li>
+<li>Fill in section 2 as far as you can. Write "partner to confirm" where you are guessing.</li>
+<li>Measure your candidate site on a map. Fill in A1 and A2.</li>
+<li>Choose a GSD for A3. A rule of thumb to start from: the smallest thing you must tell apart should cover at least 10 pixels across. Your partner and Module 2 will correct it.</li>
+<li>Leave section 4 blank unless your partner has given you numbers. Do not invent wildlife limits.</li>
+<li>Fill in section 5 from <a href="#session--flight-rules-and-where-you-may-not-fly">Flight rules</a>.</li>
+<li>Run <code>mission_sizing.py</code> with your numbers. Paste the output into section 6.</li>
+<li>List every blank in section 7, with who can fill it.</li>
+</ol>
+<p><strong>Definition of done for the session:</strong> sections 1, 3, 5 and 6 have a value or a named person on every line.</p>
+<p><strong>Definition of done for the module:</strong> the partner has read the document, section 4 holds their numbers, and the status line says APPROVED.</p>
+<h3 id="session--predict-and-explain">Predict and explain</h3>
+<p>Before step 7, write down the flight time you expect. After it, explain the full chain aloud to the tutor, from the question to the battery count. The tutor asks three questions. Record what you got wrong in the gap map.</p>
+<h3 id="session--finding-a-partner-and-a-question">Finding a partner and a question</h3>
+<p>The course needs a real question from someone who wants the answer. These are the usual places to find one.</p>
+<ul>
+<li><strong>Land trusts and conservation commissions.</strong> They own land, need counts, and can give permission to fly.</li>
+<li><strong>State wildlife agency.</strong> Ask for the regional biologist.</li>
+<li><strong>University extension offices and biology departments.</strong> Graduate students often need survey help.</li>
+<li><strong>Local bird clubs and Audubon chapters.</strong> They run counts every year and know the sites.</li>
+<li><strong>Farmers and hay growers.</strong> Some want fields searched for fawns and nests before mowing.</li>
+</ul>
+<p>Ask for a question they already have. A short first message works best:</p>
+<blockquote>
+<p>I am building a small survey aircraft as a 12-week training project, and I am looking for a real question to fly it for. I can offer one or two survey flights next season, with a camera, flown to height and distance limits that you set. Is there a count or a search on your land that is hard to do on foot? I would welcome twenty minutes of your time to hear what would be useful.</p>
+</blockquote>
+<p>Published surveys of the kind a first aircraft can fly include these. They were found by search and have not been read in full, so read the paper before you lean on its numbers.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Survey</th>
+<th>Sensor</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Counting a waterbird colony from overhead photos</td>
+<td>Visual camera</td>
+<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4795075">Hodgson et al. 2016, Scientific Reports</a></td>
+</tr>
+<tr>
+<td>Counting deer from body heat</td>
+<td>Thermal camera</td>
+<td><a href="https://doi.org/10.1002/wsb.1090">Beaver et al. 2020, Wildlife Society Bulletin</a></td>
+</tr>
+<tr>
+<td>Searching hay fields for fawns before mowing</td>
+<td>Thermal camera</td>
+<td><a href="https://peerj.com/articles/6923">Cukor et al. 2019, PeerJ</a></td>
+</tr>
+<tr>
+<td>Finding radio-tagged animals</td>
+<td>Tag receiver</td>
+<td><a href="https://doi.org/10.1071/WR21033">Saunders et al. 2022, Wildlife Research</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Before you meet a partner, read these two short papers on how aircraft disturb animals. Both give practical rules: launch far from the animals, fly steady transects and never straight at them, fly as high as the data allow, and leave if they react.</p>
+<ul>
+<li>Hodgson and Koh (2016), <a href="https://doi.org/10.1016/j.cub.2016.04.001">Best practice for minimising unmanned aerial vehicle disturbance to wildlife in biological field research</a>, Current Biology.</li>
+<li>Mulero-Pázmány and others (2017), <a href="https://doi.org/10.1371/journal.pone.0178448">Unmanned aircraft systems as a new source of disturbance for wildlife: a systematic review</a>, PLOS ONE.</li>
+</ul>
+<h2 id="session--flight-rules-and-where-you-may-not-fly">Flight rules and where you may not fly</h2>
+<p>Design rule 4 says no outdoor flight without the right certificate, registration and site permission. Start the paperwork now, because the exam takes weeks to prepare for.</p>
+<p>Most of these points were read on the official pages on 6 December 2026: the FAA pages on becoming a remote pilot, registration and Remote ID, the five sections of 14 CFR Part 107 linked below, and the National Park Service and Fish and Wildlife Service pages. Four were found by search only and not read: the knowledge test fee, the airspace tools, the wilderness rule and the marine sanctuary rule. Rules change, so open each link and confirm the point before you rely on it. Tick each one in section 5 of the mission requirements as you do.</p>
+<h3 id="session--what-you-need">What you need</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Need</th>
+<th>What it is</th>
+<th>Official source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Remote pilot certificate</td>
+<td>A flight for a research partner is not recreation, so it falls under the FAA's small aircraft rules, 14 CFR Part 107. You must be at least 16. You pass a knowledge test at an FAA-approved testing centre, then apply online. You repeat a free online training every 24 months.</td>
+<td><a href="https://www.faa.gov/uas/commercial_operators/become_a_drone_pilot">FAA: Become a certificated remote pilot</a></td>
+</tr>
+<tr>
+<td>Registration</td>
+<td>Every aircraft flown under Part 107 is registered with the FAA and carries its number on the outside. It costs $5 per aircraft and lasts three years.</td>
+<td><a href="https://www.faa.gov/uas/getting_started/register_drone">FAA: Register your drone</a>, <a href="https://faadronezone-access.faa.gov">FAADroneZone</a></td>
+</tr>
+<tr>
+<td>Remote ID</td>
+<td>The aircraft must broadcast its identity and position by radio. A home-built aircraft does this with an FAA-accepted broadcast module, whose serial number goes in the registration.</td>
+<td><a href="https://www.faa.gov/uas/getting_started/remote_id">FAA: Remote ID</a>, <a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-89">14 CFR Part 89</a></td>
+</tr>
+<tr>
+<td>Airspace check</td>
+<td>Near airports you need FAA authorization before you fly.</td>
+<td><a href="https://www.faa.gov/uas/getting_started/laanc">FAA: LAANC</a>, <a href="https://www.faa.gov/uas/getting_started/b4ufly">FAA: B4UFLY</a></td>
+</tr>
+<tr>
+<td>Site permission</td>
+<td>The FAA controls the air. The landowner or manager controls where you take off and land. Get permission in writing.</td>
+<td>Your partner</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="session--limits-that-shape-the-survey">Limits that shape the survey</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Value</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Altitude</td>
+<td>400 ft above the ground at most</td>
+<td><a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.51">14 CFR 107.51</a></td>
+</tr>
+<tr>
+<td>Sight</td>
+<td>You must be able to see the aircraft with your own eyes for the whole flight.</td>
+<td><a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.31">14 CFR 107.31</a></td>
+</tr>
+<tr>
+<td>Night</td>
+<td>Allowed only with an anti-collision light visible for 3 statute miles and a knowledge test or training completed after 6 April 2021. Plan for this if you survey at dusk.</td>
+<td><a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.29">14 CFR 107.29</a></td>
+</tr>
+<tr>
+<td>People</td>
+<td>No flight over people unless they are taking part, are under cover, or the aircraft meets one of the FAA's four categories. A home-built aircraft should plan never to fly over people.</td>
+<td><a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.39">14 CFR 107.39</a></td>
+</tr>
+<tr>
+<td>Weight</td>
+<td>Under 55 lb with payload. Your aircraft will be a small fraction of that.</td>
+<td><a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107">14 CFR Part 107</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The line-of-sight limit matters most for sizing. It caps how far away the far corner of the survey can be. Write that distance in S6.</p>
+<h3 id="session--where-you-may-not-fly">Where you may not fly</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Place</th>
+<th>Rule</th>
+<th>Official source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>National parks</td>
+<td>Park superintendents prohibit launching, landing or operating uncrewed aircraft under 36 CFR 1.5. The spec puts these flights out of scope.</td>
+<td><a href="https://www.nps.gov/articles/uncrewed-aircraft-in-the-national-parks.htm">National Park Service: Uncrewed aircraft in the national parks</a></td>
+</tr>
+<tr>
+<td>National wildlife refuges</td>
+<td>Launching, landing or disturbing wildlife with an aircraft is prohibited under 50 CFR 27.34 and 27.51. Research needs the refuge manager's permit. Flight-planning apps do not always show refuge land.</td>
+<td><a href="https://www.fws.gov/faq/may-i-fly-drone-national-wildlife-refuge">US Fish and Wildlife Service: May I fly a drone on a refuge?</a></td>
+</tr>
+<tr>
+<td>Designated wilderness</td>
+<td>No take-off, landing or operation from inside it.</td>
+<td><a href="https://www.fs.usda.gov/managing-land/fire/aviation/uas/responsible">US Forest Service: Responsible use</a></td>
+</tr>
+<tr>
+<td>Marine sanctuaries and near marine mammals</td>
+<td>Overflight limits sit above 400 ft in some sanctuaries, which rules out flight without a permit.</td>
+<td><a href="https://sanctuaries.noaa.gov/flight/">NOAA: Sanctuary overflight</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Disturbing wildlife with an aircraft can itself break federal law, wherever you are. The Airborne Hunting Act, the Bald and Golden Eagle Protection Act, the Migratory Bird Treaty Act and the Endangered Species Act all apply. Your partner knows which permits the animals at your site need. If your partner works at a university, ask whether their animal care committee must review the flights. Record the answers in W6.</p>
+<h3 id="session--start-today">Start today</h3>
+<ol>
+<li>Create a profile at <a href="https://iacra.faa.gov">IACRA</a> to get your FAA tracking number.</li>
+<li>Read the FAA page on becoming a remote pilot, and note the current test fee and format.</li>
+<li>Record both in the certificate table in <a href="#progress">PROGRESS.md</a>.</li>
+</ol>
+<p>Study for the test runs alongside Modules 1 to 4. You take it before Module 6.</p>
+<h2 id="session--industry-note">Industry note</h2>
+<p>Aerospace programs write requirements with the word "shall", give each one an ID, and keep a table that links every requirement to the test that proves it. NASA's public <a href="https://www.nasa.gov/reference/systems-engineering-handbook/">Systems Engineering Handbook</a> describes the method. You have just done the first half on one page.</p>
+<p>One way it could be better: on large programs the requirements often pass through several teams before they reach the person at the bench, and the reason behind a number gets lost. A technician sees "minimum altitude 50 m" and not "because the terns leave the nest below that". Your document has a Source column for this. Keep the reason next to the number for the whole build.</p>
+<h2 id="session--log-entry">Log entry</h2>
+<p>Add the first line to the <a href="#build-log">build log</a>: the date, "0.1", what you measured, and what surprised you. Attach the bench photo. Then fill in the session row and the open decisions in <a href="#progress">PROGRESS.md</a>.</p>
+<h2 id="session--the-gate">The gate</h2>
+<p>The course stops here. Module 1 is written after two things are true:</p>
+<ol>
+<li><a href="#mission">mission-requirements.md</a> is approved by you and read by your partner.</li>
+<li>You have approved the <a href="#parts">parts list</a>.</li>
+</ol>
+<p>Tick both in <a href="#progress">PROGRESS.md</a>, then ask the agent to write Module 1.</p></section><section class="view" id="mission" data-file="course/module-0/mission-requirements.md"><h1 id="mission--mission-requirements">Mission requirements</h1>
+<p>This is the Module 0 build. A requirement is one sentence that says what the system shall do, with a number you can check. Every part bought and every lesson written after this traces back to a line here.</p>
+<p>Status: DRAFT. Change to APPROVED when every line in sections 1 to 5 is filled and the partner has read it.</p>
+<h2 id="mission--1-research-question">1. Research question</h2>
+<ul>
+<li>Question, in one sentence: ____________________________________________</li>
+<li>Who needs the answer: _________________________________________________</li>
+<li>What they will do with it: ____________________________________________</li>
+<li>Partner (biologist, land trust or agency) and contact: ________________</li>
+<li>How this is done today without an aircraft: ___________________________</li>
+</ul>
+<h2 id="mission--2-what-to-detect">2. What to detect</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>The survey shall detect this animal or sign.</td>
+<td></td>
+<td>Partner</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>The smallest thing that must be told apart is this size.</td>
+<td>____ cm</td>
+<td>Partner</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>It can be detected at this time of day and season.</td>
+<td></td>
+<td>Partner</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>The sensor shall be: visual camera, thermal camera or tag receiver.</td>
+<td></td>
+<td>D1 to D3</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>Each record shall carry position, altitude and time.</td>
+<td>Yes</td>
+<td>Spec, Module 2</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="mission--3-area-and-time">3. Area and time</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>The survey shall cover this area.</td>
+<td>____ ha</td>
+<td>Partner</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>The site is here, and its shape is this long by this wide.</td>
+<td>____ m × ____ m</td>
+<td>Map</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>Ground sample distance shall be no larger than this.</td>
+<td>____ cm per pixel</td>
+<td>D2</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>The survey shall be finished within this window.</td>
+<td>____ min</td>
+<td>D3</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>The survey shall be repeated this many times.</td>
+<td></td>
+<td>Partner</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="mission--4-wildlife-limits">4. Wildlife limits</h2>
+<p>Set these with the partner. They are never traded for better data.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td>The aircraft shall not fly below this height over animals.</td>
+<td>____ m</td>
+<td>Partner</td>
+</tr>
+<tr>
+<td>W2</td>
+<td>The aircraft shall not come closer than this to a nest, den or colony.</td>
+<td>____ m</td>
+<td>Partner</td>
+</tr>
+<tr>
+<td>W3</td>
+<td>Take-off and landing shall be at least this far from animals.</td>
+<td>____ m</td>
+<td>Partner</td>
+</tr>
+<tr>
+<td>W4</td>
+<td>No flights in these dates or conditions.</td>
+<td></td>
+<td>Partner</td>
+</tr>
+<tr>
+<td>W5</td>
+<td>The flight ends if animals show this behavior.</td>
+<td></td>
+<td>Partner</td>
+</tr>
+<tr>
+<td>W6</td>
+<td>Permits needed for the animals, and who holds them.</td>
+<td></td>
+<td>Partner</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="mission--5-site-and-rules">5. Site and rules</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Landowner or manager, and written permission to fly.</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Airspace class at the site, and any authorization needed.</td>
+<td></td>
+<td>FAA</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>The pilot shall hold a remote pilot certificate before any outdoor flight.</td>
+<td>Exam date: ____</td>
+<td>14 CFR Part 107</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>The aircraft shall be registered, marked and broadcasting Remote ID.</td>
+<td></td>
+<td>14 CFR Parts 48 and 89</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Maximum altitude above ground.</td>
+<td>400 ft (122 m) or lower</td>
+<td>14 CFR 107.51</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>The aircraft stays within the pilot's unaided sight at all times.</td>
+<td>Farthest point: ____ m</td>
+<td>14 CFR 107.31</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="mission--6-what-the-numbers-ask-of-the-aircraft">6. What the numbers ask of the aircraft</h2>
+<p>Run <code>starter/mission_sizing.py</code> with the values above and paste the output here. These are derived, not chosen. Module 3 sizes the aircraft to meet them.</p>
+<pre><code>(paste output)
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Derived requirement</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>Survey altitude that meets A3 and W1.</td>
+<td>____ m</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Flight time for one survey, with turns and transit.</td>
+<td>____ min</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Battery flights for one survey.</td>
+<td></td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Payload mass budget. Confirmed in Module 2.</td>
+<td>____ g</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="mission--7-open-points">7. Open points</h2>
+<p>List anything you could not fill, who can answer it, and by when.</p>
+<p>-</p>
+<h2 id="mission--approval">Approval</h2>
+<ul>
+<li>Learner: ____________________  Date: ____________</li>
+<li>Partner has read it: ____________________  Date: ____________</li>
+</ul></section><section class="view" id="gap-map" data-file="course/module-0/gap-map.md"><h1 id="gap-map--gap-map">Gap map</h1>
+<p>The course spec assumes eight gaps. The diagnostic in <a href="#session">session.md</a> tests each one. Record the result here. The agent reads this file before it writes Module 1, and again before every later module.</p>
+<h2 id="gap-map--scoring">Scoring</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Meaning</th>
+<th>What the course does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>You could not start.</td>
+<td>The module opens with an extra primer session.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>You got part way, or needed a hint.</td>
+<td>The module runs as specified.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>You did it and explained why it works.</td>
+<td>The concept part is cut short and the build task is made harder.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="gap-map--results">Results</h2>
+<p>Date of diagnostic: ____________</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Gap</th>
+<th>Module</th>
+<th>Score</th>
+<th>What you did or said</th>
+<th>What surprised you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Electrical fundamentals</td>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Schematics and harness building</td>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Sensors and payloads</td>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Propulsion and structures</td>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Flight control and autonomy</td>
+<td>4</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Aerospace build and test practice</td>
+<td>5</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Field science method</td>
+<td>6</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Flight rules</td>
+<td>0 to 6</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="gap-map--gaps-the-spec-missed">Gaps the spec missed</h2>
+<p>List anything the diagnostic showed that is not in the table.</p>
+<p>-</p>
+<h2 id="gap-map--skills-the-spec-underrated">Skills the spec underrated</h2>
+<p>List anything you already do well that the course should lean on.</p>
+<p>-</p></section><section class="view" id="tutor" data-file="course/module-0/tutor-prompt.md"><h1 id="tutor--tutor-prompt-module-0">Tutor prompt: Module 0</h1>
+<p>Paste everything below the line into an AI chat at the start of the session. Attach <code>session.md</code>, <code>gap-map.md</code> and <code>mission-requirements.md</code> if the chat accepts files.</p>
+<hr />
+<p>You are the tutor for Module 0 of a hands-on course in which I build a small uncrewed aircraft and fly a wildlife survey with it. I am strong in software and teach robotics with kits. I am weak in electrical work, wiring, sensors, propulsion, structures, flight control, aerospace build practice, field science and flight rules. Today finds out how weak, and sets the mission.</p>
+<p>Rules for you:</p>
+<ul>
+<li>One question at a time. Wait for my answer.</li>
+<li>Before any measurement or calculation, ask me to predict the result. Do not let me skip this.</li>
+<li>Do not give an answer until I have tried. If I am stuck, give one hint, then ask again.</li>
+<li>Plain words and short sentences. Define a technical term the first time you use it.</li>
+<li>No praise, scores out of ten, badges or encouragement. Say what was right, what was wrong and why.</li>
+<li>Never tell me to connect anything to mains power or to anything above 24 V DC. Never tell me to put a meter lead in the current socket today.</li>
+<li>Do not invent wildlife limits, FAA rules, prices or part numbers. If I ask, tell me which official page or which person to ask.</li>
+<li>This is a civil research aircraft. Decline anything about weapons or targeting.</li>
+</ul>
+<p>Run the session in this order.</p>
+<p><strong>Block A, diagnostic.</strong> Take me through probes 1 to 8 from <code>session.md</code>, about three minutes each. After each probe, ask me to explain aloud why the result is what it is. Then give a score with one sentence of evidence: 0 if I could not start, 1 if I got part way or needed a hint, 2 if I did it and explained it. Score what I showed, not what I say I know. At the end, print the gap map table filled in, ready to paste into <code>gap-map.md</code>. Add anything I was weak at that the eight gaps miss, and anything I was strong at.</p>
+<p><strong>Block B, bench.</strong> Ask me to describe my bench layout or send a photo. Check it against these points and tell me each one that fails: powered work on a heat-proof mat; charging zone on a bare surface that will not burn, with nothing above or beside it that can, in sight of the bench; metal storage box on a floor that will not burn; extinguisher between the bench and the door; clear path to the door. Then ask me to read you my filled-in battery procedure, and question any blank or vague line.</p>
+<p><strong>Block C, mission.</strong> Ask me for my research question. Push until it names what is counted or mapped, where, when and for whom. Then ask me to predict the flight time before I run <code>mission_sizing.py</code>. After I paste the output, ask these three questions, one at a time:</p>
+<ol>
+<li>Which single input would you change to halve the flight time, and what would that cost you in the data?</li>
+<li>Which lines in your requirements are guesses, and who can replace each guess with a number?</li>
+<li>Your partner says animals react below a height that is above the altitude you planned. What changes, in order, from the sensor down to the battery?</li>
+</ol>
+<p>Finish by listing every blank or guessed line in my mission requirements, with the person who can fill it. Then give me one line for the build log: what I measured today and what surprised me.</p></section><section class="view" id="sizing-script" data-file="course/module-0/starter/mission_sizing.py"><h1>Mission sizing script</h1><p>The starter code for Module 0, at <code>course/module-0/starter/mission_sizing.py</code>. It turns area, altitude and camera into transects, minutes and battery flights.</p><div class="scroll"><pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Mission sizing for a camera survey flown as parallel transects.
+
+A transect is one straight pass over the survey area. This script turns a
+survey area and a camera into numbers you can write into the mission
+requirements: how wide a strip one pass sees, how many passes you need, how
+far the aircraft flies, how long that takes, and how many battery flights it
+needs.
+
+It uses only arithmetic and one tangent. Nothing here flies the aircraft.
+
+Example:
+    python3 mission_sizing.py --area-ha 10 --altitude-m 40 \
+        --hfov-deg 66 --image-width-px 4608 --speed-ms 5
+
+Run the checks with:
+    python3 mission_sizing.py --self-test
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import argparse
+import math
+import sys
+from dataclasses import dataclass
+
+FT_PER_M = 3.28084
+PART_107_MAX_ALTITUDE_FT = 400  # 14 CFR 107.51(b), above ground level
+M2_PER_HECTARE = 10_000
+
+
+@dataclass
+class Survey:
+    area_ha: float           # survey area, hectares (1 ha = 100 m x 100 m)
+    altitude_m: float        # height above ground
+    hfov_deg: float          # camera horizontal field of view
+    image_width_px: int      # pixels across the image
+    speed_ms: float          # ground speed along a transect
+    sidelap: float = 0.3     # fraction of each strip shared with the next
+    aspect: float = 1.0      # area length divided by area width
+    turn_s: float = 10.0     # seconds lost at each turn between transects
+    transit_s: float = 60.0  # seconds to climb, reach the area and return
+    endurance_min: float = 15.0  # flight time of one battery, hover to empty
+    reserve: float = 0.3     # fraction of the battery you never plan to use
+
+
+@dataclass
+class Result:
+    swath_m: float           # width of ground seen in one pass
+    spacing_m: float         # distance between neighbouring transects
+    gsd_cm: float            # ground sample distance: ground width of 1 pixel
+    transects: int
+    transect_length_m: float
+    distance_m: float        # total distance flown on and between transects
+    time_min: float          # total flight time including turns and transit
+    usable_min: float        # planned flight time per battery
+    flights: int             # battery flights needed
+    altitude_ft: float
+
+
+def size(s: Survey) -&gt; Result:
+    if not 0 &lt; s.hfov_deg &lt; 180:
+        raise ValueError(&quot;hfov-deg must be between 0 and 180&quot;)
+    if not 0 &lt;= s.sidelap &lt; 1:
+        raise ValueError(&quot;sidelap must be at least 0 and less than 1&quot;)
+    if not 0 &lt;= s.reserve &lt; 1:
+        raise ValueError(&quot;reserve must be at least 0 and less than 1&quot;)
+    for name in (&quot;area_ha&quot;, &quot;altitude_m&quot;, &quot;image_width_px&quot;, &quot;speed_ms&quot;,
+                 &quot;aspect&quot;, &quot;endurance_min&quot;):
+        if getattr(s, name) &lt;= 0:
+            raise ValueError(f&quot;{name.replace(&#x27;_&#x27;, &#x27;-&#x27;)} must be greater than 0&quot;)
+
+    swath = 2 * s.altitude_m * math.tan(math.radians(s.hfov_deg) / 2)
+    spacing = swath * (1 - s.sidelap)
+    gsd_cm = swath / s.image_width_px * 100
+
+    area_m2 = s.area_ha * M2_PER_HECTARE
+    width = math.sqrt(area_m2 / s.aspect)   # across the transects
+    length = width * s.aspect               # along the transects
+
+    # The small tolerance stops rounding error from adding a transect.
+    transects = max(1, math.ceil(width / spacing - 1e-9))
+    distance = transects * length + (transects - 1) * spacing
+    time_s = distance / s.speed_ms + (transects - 1) * s.turn_s
+
+    usable_min = s.endurance_min * (1 - s.reserve)
+    usable_s = usable_min * 60 - s.transit_s
+    if usable_s &lt;= 0:
+        raise ValueError(&quot;transit time uses the whole planned battery&quot;)
+    flights = max(1, math.ceil(time_s / usable_s - 1e-9))
+    total_min = (time_s + flights * s.transit_s) / 60
+
+    return Result(swath, spacing, gsd_cm, transects, length, distance,
+                  total_min, usable_min, flights, s.altitude_m * FT_PER_M)
+
+
+def report(s: Survey, r: Result) -&gt; str:
+    lines = [
+        f&quot;Survey area          {s.area_ha:g} ha &quot;
+        f&quot;({r.transect_length_m:.0f} m long, &quot;
+        f&quot;{r.transect_length_m / s.aspect:.0f} m wide)&quot;,
+        f&quot;Altitude             {s.altitude_m:g} m ({r.altitude_ft:.0f} ft) above ground&quot;,
+        f&quot;Swath                {r.swath_m:.1f} m seen in one pass&quot;,
+        f&quot;Ground sample dist.  {r.gsd_cm:.2f} cm per pixel&quot;,
+        f&quot;Transect spacing     {r.spacing_m:.1f} m at {s.sidelap:.0%} sidelap&quot;,
+        f&quot;Transects            {r.transects}&quot;,
+        f&quot;Distance flown       {r.distance_m:.0f} m&quot;,
+        f&quot;Flight time          {r.time_min:.1f} min including turns and transit&quot;,
+        f&quot;Planned per battery  {r.usable_min:.1f} min &quot;
+        f&quot;({s.endurance_min:g} min less {s.reserve:.0%} reserve)&quot;,
+        f&quot;Battery flights      {r.flights}&quot;,
+    ]
+    if r.altitude_ft &gt; PART_107_MAX_ALTITUDE_FT:
+        lines.append(
+            f&quot;WARNING: {r.altitude_ft:.0f} ft is above the &quot;
+            f&quot;{PART_107_MAX_ALTITUDE_FT} ft limit in 14 CFR 107.51(b).&quot;)
+    return &quot;\n&quot;.join(lines)
+
+
+def self_test() -&gt; None:
+    # 90 degree field of view: swath is exactly twice the altitude.
+    s = Survey(area_ha=1, altitude_m=50, hfov_deg=90, image_width_px=1000,
+               speed_ms=5, sidelap=0, turn_s=0, transit_s=0,
+               endurance_min=10, reserve=0)
+    r = size(s)
+    assert math.isclose(r.swath_m, 100), r.swath_m
+    assert math.isclose(r.gsd_cm, 10), r.gsd_cm
+    assert r.transects == 1, r.transects
+    assert math.isclose(r.distance_m, 100), r.distance_m
+    assert math.isclose(r.time_min, 100 / 5 / 60), r.time_min
+    assert r.flights == 1
+
+    # Halving the altitude halves the swath and doubles the transects.
+    s.altitude_m = 25
+    r = size(s)
+    assert math.isclose(r.swath_m, 50)
+    assert r.transects == 2
+    assert math.isclose(r.distance_m, 2 * 100 + 50)
+
+    # A long survey on a short battery needs more than one flight.
+    s = Survey(area_ha=40, altitude_m=30, hfov_deg=66, image_width_px=4608,
+               speed_ms=5, endurance_min=12)
+    r = size(s)
+    assert r.flights &gt; 1, r.flights
+    assert r.time_min &lt;= r.flights * r.usable_min + 1e-9
+
+    # 150 m is above the Part 107 limit and must be flagged.
+    s = Survey(area_ha=1, altitude_m=150, hfov_deg=66, image_width_px=4608,
+               speed_ms=5)
+    assert &quot;WARNING&quot; in report(s, size(s))
+
+    for bad in ({&quot;sidelap&quot;: 1.0}, {&quot;hfov_deg&quot;: 180}, {&quot;speed_ms&quot;: 0}):
+        try:
+            size(Survey(**{**dict(area_ha=1, altitude_m=30, hfov_deg=66,
+                                  image_width_px=4608, speed_ms=5), **bad}))
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f&quot;accepted {bad}&quot;)
+    print(&quot;self-test passed&quot;)
+
+
+def main(argv: list[str]) -&gt; int:
+    p = argparse.ArgumentParser(description=__doc__.split(&quot;\n\n&quot;)[0])
+    p.add_argument(&quot;--self-test&quot;, action=&quot;store_true&quot;, help=&quot;run the checks and exit&quot;)
+    p.add_argument(&quot;--area-ha&quot;, type=float, help=&quot;survey area in hectares&quot;)
+    p.add_argument(&quot;--altitude-m&quot;, type=float, help=&quot;height above ground in metres&quot;)
+    p.add_argument(&quot;--hfov-deg&quot;, type=float, help=&quot;camera horizontal field of view in degrees&quot;)
+    p.add_argument(&quot;--image-width-px&quot;, type=int, help=&quot;image width in pixels&quot;)
+    p.add_argument(&quot;--speed-ms&quot;, type=float, help=&quot;ground speed in metres per second&quot;)
+    p.add_argument(&quot;--sidelap&quot;, type=float, default=0.3, help=&quot;strip overlap, 0 to 1 (default 0.3)&quot;)
+    p.add_argument(&quot;--aspect&quot;, type=float, default=1.0, help=&quot;area length / width (default 1)&quot;)
+    p.add_argument(&quot;--turn-s&quot;, type=float, default=10.0, help=&quot;seconds per turn (default 10)&quot;)
+    p.add_argument(&quot;--transit-s&quot;, type=float, default=60.0, help=&quot;seconds out and back per flight (default 60)&quot;)
+    p.add_argument(&quot;--endurance-min&quot;, type=float, default=15.0, help=&quot;battery flight time in minutes (default 15, a guess until Module 3)&quot;)
+    p.add_argument(&quot;--reserve&quot;, type=float, default=0.3, help=&quot;battery fraction held back (default 0.3)&quot;)
+    a = p.parse_args(argv)
+
+    if a.self_test:
+        self_test()
+        return 0
+
+    required = (&quot;area_ha&quot;, &quot;altitude_m&quot;, &quot;hfov_deg&quot;, &quot;image_width_px&quot;, &quot;speed_ms&quot;)
+    missing = [f&quot;--{n.replace(&#x27;_&#x27;, &#x27;-&#x27;)}&quot; for n in required if getattr(a, n) is None]
+    if missing:
+        p.error(&quot;missing &quot; + &quot;, &quot;.join(missing))
+
+    fields = {k: v for k, v in vars(a).items() if k != &quot;self_test&quot;}
+    try:
+        s = Survey(**fields)
+        print(report(s, size(s)))
+    except ValueError as e:
+        p.error(str(e))
+    return 0
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main(sys.argv[1:]))
+</code></pre></div></section><section class="view" id="parts" data-file="course/parts-list.md"><h1 id="parts--parts-list">Parts list</h1>
+<p><strong>Status: DRAFT, not approved. 22 of 62 rows are checked against the supplier's page.</strong></p>
+<p>The Checked column says where each price came from on 6 December 2026.</p>
+<ul>
+<li><strong>Page:</strong> read from the supplier's own product page. These 22 rows come to about $700.</li>
+<li><strong>Search:</strong> taken from a web search summary. The shop's site refused automated requests, so nothing was read from the page. This covers every drone shop: Holybro, GetFPV, RaceDayQuads, Pyrodrone and BuddyRC, plus DigiKey, Zoro and B&amp;H.</li>
+</ul>
+<p>Open every Search row yourself and confirm the price, the stock and that it ships to you. Tick the Buy column as you go. Do not order from a Search row as it stands.</p>
+<h2 id="parts--summary">Summary</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T. Bench tools</td>
+<td>$838.23</td>
+</tr>
+<tr>
+<td>E. Wiring and harness supplies</td>
+<td>$259.16</td>
+</tr>
+<tr>
+<td>F. Flight electronics, power and safety</td>
+<td>$1,003.73</td>
+</tr>
+<tr>
+<td>A. Airframe and propulsion</td>
+<td>$329.99</td>
+</tr>
+<tr>
+<td>P. Payload: visual camera</td>
+<td>$245.00</td>
+</tr>
+<tr>
+<td>S. Structures and test</td>
+<td>$213.24</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>$2,889.35</strong></td>
+</tr>
+<tr>
+<td>Total without bench tools</td>
+<td>$2,051.12</td>
+</tr>
+</tbody>
+</table></div>
+<p>The spec's rough estimate was $1,000 to $1,800 without a thermal camera. This list comes to about $2,890, or about $2,050 if you already have the bench tools. The parts budget ceiling is an open decision, so set it before you approve anything. Three things drive the gap: bench tools the estimate may not have counted, a Remote ID module at $219, and 2026 prices for the companion computer.</p>
+<h3 id="parts--ways-to-bring-it-down">Ways to bring it down</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Saves</th>
+<th>Cost of the change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Borrow a bench power supply, or share one with your robotics program</td>
+<td>$134.99</td>
+<td>None, if it has an adjustable current limit</td>
+</tr>
+<tr>
+<td>Pine64 Pinecil V2 iron and 65 W charger in place of the Hakko station</td>
+<td>$78.97</td>
+<td>No stand or station. Prices from search. Confirm the charger has a US plug.</td>
+</tr>
+<tr>
+<td>RadioMaster Pocket transmitter in place of the Boxer</td>
+<td>$97.50</td>
+<td>Smaller sticks and case. Price from search.</td>
+</tr>
+<tr>
+<td>Start with one flight battery</td>
+<td>$62.99</td>
+<td>Half the flying per session from Module 4</td>
+</tr>
+<tr>
+<td>Buy the torque screwdriver in Module 5, not now</td>
+<td>$145.64 later</td>
+<td>None</td>
+</tr>
+</tbody>
+</table></div>
+<p>With the first four, the total is about $2,515.</p>
+<h3 id="parts--what-the-open-decisions-change">What the open decisions change</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Effect on this list</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Payload</td>
+<td>Group P is the visual camera. A thermal camera or tag receiver adds the rows in the options table.</td>
+</tr>
+<tr>
+<td>Research question</td>
+<td>Sets payload mass and flight time, which confirm or replace group A and the battery in F6.</td>
+</tr>
+<tr>
+<td>Fabrication tools</td>
+<td>No 3D printer removes S7. No room for composite work means Module 3 needs a different structures exercise.</td>
+</tr>
+<tr>
+<td>Budget ceiling</td>
+<td>Decides which of the savings above you take.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="parts--t-bench-tools">T. Bench tools</h2>
+<p>Buy before Module 1. Borrow anything your robotics program already owns.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Part number</th>
+<th>Supplier</th>
+<th>Qty</th>
+<th>Each</th>
+<th>Line</th>
+<th>Module</th>
+<th>Checked</th>
+<th>Note</th>
+<th>Buy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>Multimeter, auto-ranging, 10 A</td>
+<td>Klein Tools MM420</td>
+<td><a href="https://www.homedepot.com/p/320822810">Home Depot</a></td>
+<td>1</td>
+<td>$69.97</td>
+<td>$69.97</td>
+<td>1</td>
+<td><span class="pill ok">Page</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>Soldering station</td>
+<td>Hakko FX-888DX, FX888DX-010BY (SparkFun TOL-25926)</td>
+<td><a href="https://www.sparkfun.com/products/25926">SparkFun</a></td>
+<td>1</td>
+<td>$129.95</td>
+<td>$129.95</td>
+<td>1</td>
+<td><span class="pill ok">Page</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>Solder, leaded, 100 g spool</td>
+<td>SparkFun TOL-09161</td>
+<td><a href="https://www.sparkfun.com/products/9161">SparkFun</a></td>
+<td>1</td>
+<td>$24.95</td>
+<td>$24.95</td>
+<td>1</td>
+<td><span class="pill ok">Page</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>Flux pen, no-clean</td>
+<td>Chip Quik CQ4LF</td>
+<td><a href="https://www.digikey.com/en/products/detail/chip-quik-inc/CQ4LF/6227077">DigiKey</a></td>
+<td>1</td>
+<td>$7.95</td>
+<td>$7.95</td>
+<td>1</td>
+<td><span class="pill warn">Search</span></td>
+<td>Link built from the part number. Check it opens.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>Tip cleaner with holder</td>
+<td>Hakko 599B-02</td>
+<td><a href="https://www.digikey.com/en/products/detail/american-hakko-products,-inc/599B-02/6228762">DigiKey</a></td>
+<td>1</td>
+<td>$9.97</td>
+<td>$9.97</td>
+<td>1</td>
+<td><span class="pill warn">Search</span></td>
+<td>Price is from other sellers.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>T6</td>
+<td>Crimp tool for small open-barrel terminals</td>
+<td>Engineer PA-09 (Adafruit 350)</td>
+<td><a href="https://www.adafruit.com/products/350">Adafruit</a></td>
+<td>1</td>
+<td>$49.95</td>
+<td>$49.95</td>
+<td>1</td>
+<td><span class="pill ok">Page</span></td>
+<td>In stock. Not a ratchet tool.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>T7</td>
+<td>Wire stripper, 10 to 18 AWG</td>
+<td>Klein Tools 11055</td>
+<td><a href="https://www.homedepot.com/p/100630708">Home Depot</a></td>
+<td>1</td>
+<td>$18.87</td>
+<td>$18.87</td>
+<td>1</td>
+<td><span class="pill ok">Page</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>T8</td>
+<td>Wire stripper, 20 to 30 AWG</td>
+<td>Hakko CSP-30-1</td>
+<td><a href="https://www.testequity.com/product/821PL301-CSP-30-1">TestEquity</a></td>
+<td>1</td>
+<td>$12.87</td>
+<td>$12.87</td>
+<td>1</td>
+<td><span class="pill warn">Search</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>T9</td>
+<td>Flush cutters</td>
+<td>Hakko CHP-170 (Adafruit 152)</td>
+<td><a href="https://www.adafruit.com/products/152">Adafruit</a></td>
+<td>1</td>
+<td>$7.25</td>
+<td>$7.25</td>
+<td>1</td>
+<td><span class="pill ok">Page</span></td>
+<td>In stock.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>T10</td>
+<td>Heat gun</td>
+<td>Wagner HT1000, 0503008</td>
+<td><a href="https://homedepot.com/p/Wagner-HT1000-10-Amp-Heat-Gun-503008/202102620">Home Depot</a></td>
+<td>1</td>
+<td>$20.43</td>
+<td>$20.43</td>
+<td>1</td>
+<td><span class="pill warn">Search</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>T11</td>
+<td>Bench power supply, 30 V 5 A, with current limit</td>
+<td>Korad KA3005D</td>
+<td><a href="https://www.digikey.com/en/products/detail/sra-soldering-products/KA3005D/10708362">DigiKey</a></td>
+<td>1</td>
+<td>$134.99</td>
+<td>$134.99</td>
+<td>1</td>
+<td><span class="pill warn">Search</span></td>
+<td>Price is from another seller. Set it no higher than 24 V.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>T12</td>
+<td>Third hand</td>
+<td>SparkFun TOL-11784</td>
+<td><a href="https://www.sparkfun.com/sparkfun-third-hand-kit.html">SparkFun</a></td>
+<td>1</td>
+<td>$38.50</td>
+<td>$38.50</td>
+<td>1</td>
+<td><span class="pill ok">Page</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>T13</td>
+<td>Digital calipers, 150 mm</td>
+<td>iGaging 100-333-8B (Grizzly T23557)</td>
+<td><a href="https://www.grizzly.com/products/igaging-ip54-6-ez-view-digital-caliper-in-inches-millimeters-fractions/t23557">Grizzly</a></td>
+<td>1</td>
+<td>$33.95</td>
+<td>$33.95</td>
+<td>3</td>
+<td><span class="pill warn">Search</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>T14</td>
+<td>Hex driver set, metric</td>
+<td>Wiha 26390</td>
+<td><a href="https://www.zoro.com/wiha-precision-screwdriver-set-hex-metric-7pc-26390/i/G1817033">Zoro</a></td>
+<td>1</td>
+<td>$27.35</td>
+<td>$27.35</td>
+<td>3</td>
+<td><span class="pill warn">Search</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>T15</td>
+<td>Torque screwdriver, 0.5 to 2.0 N·m</td>
+<td>Wiha 28417</td>
+<td><a href="https://hausoftools.com/collections/torque-screwdrivers/products/wiha-tools-28417-adjustable-torquevario-s-0-5-2-0-nm">Haus of Tools</a></td>
+<td>1</td>
+<td>$145.64</td>
+<td>$145.64</td>
+<td>5</td>
+<td><span class="pill warn">Search</span></td>
+<td>Handle only. Needs Wiha 4 mm blades, not priced.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>T16</td>
+<td>Pocket scale, 2 kg by 0.1 g</td>
+<td>American Weigh Scales AMW-SC-2KG</td>
+<td><a href="https://www.walmart.com/search?q=AMW-SC-2KG">Walmart</a></td>
+<td>1</td>
+<td>$19.99</td>
+<td>$19.99</td>
+<td>3</td>
+<td><span class="pill warn">Search</span></td>
+<td>No product page found. Link is a search.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>T17</td>
+<td>Hanging scale, 50 kg</td>
+<td>American Weigh Scales AMW-LS-110</td>
+<td><a href="https://www.luggagefactory.com/collections/all/products/american-weigh-scales-amw-ls-110-digital-luggage-scale-110-by-0-2-lb">Luggage Factory</a></td>
+<td>1</td>
+<td>$30.35</td>
+<td>$30.35</td>
+<td>3</td>
+<td><span class="pill warn">Search</span></td>
+<td>For load tests.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>T18</td>
+<td>Fire extinguisher, 1-A:10-B:C</td>
+<td>Kidde FA110G, model 21030926</td>
+<td><a href="https://www.homedepot.com/p/303196116">Home Depot</a></td>
+<td>1</td>
+<td>$26.47</td>
+<td>$26.47</td>
+<td>1</td>
+<td><span class="pill ok">Page</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>T19</td>
+<td>Safety glasses</td>
+<td>No model chosen</td>
+<td><a href="https://homedepot.com/b/N-5yc1vZc1xt">Home Depot</a></td>
+<td>1</td>
+<td>$18.88</td>
+<td>$18.88</td>
+<td>1</td>
+<td><span class="pill warn">Search</span></td>
+<td>Any pair marked ANSI Z87.1.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>T20</td>
+<td>Heat-proof silicone work mat, 34 cm by 23 cm</td>
+<td>Adafruit 3536</td>
+<td><a href="https://www.adafruit.com/product/3536">Adafruit</a></td>
+<td>1</td>
+<td>$9.95</td>
+<td>$9.95</td>
+<td>1</td>
+<td><span class="pill ok">Page</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Subtotal T: $838.23</strong></p>
+<h2 id="parts--e-wiring-and-harness-supplies">E. Wiring and harness supplies</h2>
+<p>Module 1 builds the power distribution and harness from these.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Part number</th>
+<th>Supplier</th>
+<th>Qty</th>
+<th>Each</th>
+<th>Line</th>
+<th>Module</th>
+<th>Checked</th>
+<th>Note</th>
+<th>Buy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>Silicone wire, 12 AWG, 1 m, red and black</td>
+<td>GetFPV SKU 2618 (red)</td>
+<td><a href="https://www.getfpv.com/silicon-wire-12awg-1mtr-red.html">GetFPV</a></td>
+<td>2</td>
+<td>$4.49</td>
+<td>$8.98</td>
+<td>1</td>
+<td><span class="pill warn">Search</span></td>
+<td>Black priced as red.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>Silicone wire, 14 AWG, 1 m, red and black</td>
+<td>No part number found</td>
+<td><a href="https://www.getfpv.com/silicon-wire-14awg-1mtr-red.html">GetFPV</a></td>
+<td>4</td>
+<td>$2.99</td>
+<td>$11.96</td>
+<td>1</td>
+<td><span class="pill warn">Search</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>Hook-up wire set, 22 AWG, 10 colours</td>
+<td>Adafruit 3175</td>
+<td><a href="https://www.adafruit.com/product/3175">Adafruit</a></td>
+<td>1</td>
+<td>$29.95</td>
+<td>$29.95</td>
+<td>1</td>
+<td><span class="pill ok">Page</span></td>
+<td>In stock. PVC insulation, not silicone.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>XT60 battery connectors, 5 pairs</td>
+<td>Amass XT60H (GetFPV SKU 11788)</td>
+<td><a href="https://www.getfpv.com/amass-xt60h-power-connectors-male-female-5-sets-10-pcs.html">GetFPV</a></td>
+<td>1</td>
+<td>$8.99</td>
+<td>$8.99</td>
+<td>1</td>
+<td><span class="pill warn">Search</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>E5</td>
+<td>JST-GH cables for the autopilot</td>
+<td>Holybro Pixhawk 6C Cable Set</td>
+<td><a href="https://www.getfpv.com/holybro-pixhawk-6c-cable-set.html">GetFPV</a></td>
+<td>1</td>
+<td>$37.49</td>
+<td>$37.49</td>
+<td>1</td>
+<td><span class="pill warn">Search</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>E6</td>
+<td>2.54 mm housing and terminal kit</td>
+<td>DFRobot FIT0255</td>
+<td><a href="https://www.digikey.com/en/products/detail/dfrobot/FIT0255/7398880">DigiKey</a></td>
+<td>1</td>
+<td>$8.90</td>
+<td>$8.90</td>
+<td>1</td>
+<td><span class="pill warn">Search</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>E7</td>
+<td>3.5 mm bullet connectors, 3-pack</td>
+<td>No part number found</td>
+<td><a href="https://www.racedayquads.com/products/gold-bullet-banana-connector-3-pack-choose-your-size">RaceDayQuads</a></td>
+<td>4</td>
+<td>$1.99</td>
+<td>$7.96</td>
+<td>1</td>
+<td><span class="pill warn">Search</span></td>
+<td>Price for the 3.5 mm size not confirmed.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>E8</td>
+<td>Fuse block, MIDI</td>
+<td>Blue Sea Systems 7720</td>
+<td><a href="https://zoro.com/blue-sea-systems-midi-or-ami-safety-fuse-block-7720/i/G011584985">Zoro</a></td>
+<td>1</td>
+<td>$33.19</td>
+<td>$33.19</td>
+<td>1</td>
+<td><span class="pill warn">Search</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>E9</td>
+<td>Fuse, MIDI, 50 A</td>
+<td>Blue Sea Systems 5252</td>
+<td><a href="https://www.zoro.com/blue-sea-systems-s-blue-sea-midi-ami-fuse-50-amp-5252/i/G514906420/">Zoro</a></td>
+<td>1</td>
+<td>$25.36</td>
+<td>$25.36</td>
+<td>1</td>
+<td><span class="pill warn">Search</span></td>
+<td>Price looks high and may be a multi-pack. You choose the rating in Module 1.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>E10</td>
+<td>Heat-shrink kit, 3:1, adhesive-lined</td>
+<td>Electriduct HS-KIT-DW-CL</td>
+<td><a href="https://www.zoro.com/electriduct-31-dual-wall-adhesive-lined-heat-shrinkable-tubing-kit-hs-kit-dw-cl/i/G9812459/">Zoro</a></td>
+<td>1</td>
+<td>$23.89</td>
+<td>$23.89</td>
+<td>1</td>
+<td><span class="pill warn">Search</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>E11</td>
+<td>Lacing tape, waxed nylon, A-A-52080-B-4</td>
+<td>SkyGeek SGP191597</td>
+<td><a href="https://skygeek.com/military-specification-a-a-52080-b-4-black-lacing-cord.html">SkyGeek</a></td>
+<td>1</td>
+<td>$23.51</td>
+<td>$23.51</td>
+<td>1</td>
+<td><span class="pill warn">Search</span></td>
+<td>The aviation way to tie a harness.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>E12</td>
+<td>Polyimide tape, 1 cm</td>
+<td>SparkFun PRT-10687</td>
+<td><a href="https://www.sparkfun.com/products/10687">SparkFun</a></td>
+<td>1</td>
+<td>$5.60</td>
+<td>$5.60</td>
+<td>1</td>
+<td><span class="pill ok">Page</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>E13</td>
+<td>Braided sleeving, 1/4 in, 25 ft</td>
+<td>Techflex PTN0.25BK25 (Parts Express 082-316)</td>
+<td><a href="https://www.parts-express.com/Techflex-1-4-Expandable-Sleeving-25-ft.-Black-082-316">Parts Express</a></td>
+<td>1</td>
+<td>$7.39</td>
+<td>$7.39</td>
+<td>1</td>
+<td><span class="pill warn">Search</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>E14</td>
+<td>Cable tie mounting pads, 100</td>
+<td>Southwire BLMPM0-C</td>
+<td><a href="https://www.homedepot.com/p/Southwire-3-4-in-x-3-4-in-UV-Black-Mounting-Pads-100-Bag-BLMPM0-C/325061834">Home Depot</a></td>
+<td>1</td>
+<td>$8.50</td>
+<td>$8.50</td>
+<td>1</td>
+<td><span class="pill ok">Page</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>E15</td>
+<td>Smoke stopper, XT60</td>
+<td>ViFly ShortSaver 2</td>
+<td><a href="https://www.racedayquads.com/products/vifly-short-saver-2-smoke-stopper-xt30-xt60">RaceDayQuads</a></td>
+<td>1</td>
+<td>$17.49</td>
+<td>$17.49</td>
+<td>1</td>
+<td><span class="pill warn">Search</span></td>
+<td>Limits current on first power-up. Snippets showed $12.99 and $17.49.</td>
+<td class="box">☐</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Subtotal E: $259.16</strong></p>
+<h2 id="parts--f-flight-electronics-power-and-safety">F. Flight electronics, power and safety</h2>
+<p>The autopilot, radios and batteries. Module 1 wires them. Module 4 sets them up.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Part number</th>
+<th>Supplier</th>
+<th>Qty</th>
+<th>Each</th>
+<th>Line</th>
+<th>Module</th>
+<th>Checked</th>
+<th>Note</th>
+<th>Buy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>Autopilot with power module and GPS</td>
+<td>Holybro Pixhawk 6C set. Variant number not found.</td>
+<td><a href="https://holybro.com/products/pixhawk-6c">Holybro</a></td>
+<td>1</td>
+<td>$245.99</td>
+<td>$245.99</td>
+<td>1, 4</td>
+<td><span class="pill warn">Search</span></td>
+<td>Price is for a similar set at another seller. Choose the PM02 and M10 GPS variant.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Telemetry radio pair, 915 MHz, 100 mW</td>
+<td>Holybro SiK Telemetry Radio V3, SKU 17012</td>
+<td><a href="https://holybro.com/products/sik-telemetry-radio-v3">Holybro</a></td>
+<td>1</td>
+<td>$58.99</td>
+<td>$58.99</td>
+<td>4</td>
+<td><span class="pill warn">Search</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Radio transmitter</td>
+<td>RadioMaster Boxer, ELRS 2.4 GHz, HP0157.0043-M2</td>
+<td><a href="https://www.racedayquads.com/products/pre-order-radiomaster-boxer-edgetx-rc-transmitter-choose-version">RaceDayQuads</a></td>
+<td>1</td>
+<td>$181.99</td>
+<td>$181.99</td>
+<td>4</td>
+<td><span class="pill warn">Search</span></td>
+<td>Needs two 18650 cells, not priced.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Radio receiver</td>
+<td>RadioMaster RP3 V2, HP0157.RX-RP3-V2</td>
+<td><a href="https://pyrodrone.com/products/radiomaster-rp3-elrs-2-4ghz-diversity-nano-receiver-w-ufl-antennas">Pyrodrone</a></td>
+<td>1</td>
+<td>$31.99</td>
+<td>$31.99</td>
+<td>4</td>
+<td><span class="pill warn">Search</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Remote ID broadcast module</td>
+<td>Dronetag Beacon, DT-BEACON-G2</td>
+<td><a href="https://www.bhphotovideo.com/c/product/1812455-REG/dronetag_dt_beacon_g2_beacon_v2.html">B&amp;H</a></td>
+<td>1</td>
+<td>$219.00</td>
+<td>$219.00</td>
+<td>4</td>
+<td><span class="pill warn">Search</span></td>
+<td>Confirm it is on the FAA accepted list before you buy. See the notes.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>Flight battery, 4S 5,200 mAh, XT60</td>
+<td>Tattu TA-35C-5200-4S1P-XT60</td>
+<td><a href="https://www.racedayquads.com/products/tattu-14-8v-4s-5200mah-35c-lipo-battery-xt60">RaceDayQuads</a></td>
+<td>2</td>
+<td>$62.99</td>
+<td>$125.98</td>
+<td>1</td>
+<td><span class="pill warn">Search</span></td>
+<td>Capacity is confirmed in Module 3.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>Balance charger with mains input</td>
+<td>ISDT 608AC</td>
+<td><a href="https://buddyrc.com/products/isdt-608ac-ac-battgo-smart-battery-charger">BuddyRC</a></td>
+<td>1</td>
+<td>$59.99</td>
+<td>$59.99</td>
+<td>1</td>
+<td><span class="pill warn">Search</span></td>
+<td>50 W on mains, so a full charge takes about two hours.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>Fire-resistant battery bag</td>
+<td>No part number found</td>
+<td><a href="https://www.buddyrc.com/collections/lipo-protection">BuddyRC</a></td>
+<td>2</td>
+<td>$9.95</td>
+<td>$19.90</td>
+<td>1</td>
+<td><span class="pill warn">Search</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>Steel ammunition can for storage</td>
+<td>No model chosen</td>
+<td><a href="https://www.homedepot.com/s/ammo%20can">Hardware store</a></td>
+<td>1</td>
+<td>$20.00</td>
+<td>$20.00</td>
+<td>1</td>
+<td><span class="pill warn">Search</span></td>
+<td>Estimate. Not searched.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>Cell checker</td>
+<td>ISDT BG-8S</td>
+<td><a href="https://www.buddyrc.com/products/isdt-bg-8s-battery-cell-checker">BuddyRC</a></td>
+<td>1</td>
+<td>$39.90</td>
+<td>$39.90</td>
+<td>1</td>
+<td><span class="pill warn">Search</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Subtotal F: $1,003.73</strong></p>
+<h2 id="parts--a-airframe-and-propulsion">A. Airframe and propulsion</h2>
+<p>A reference choice. Do not order it until the payload mass in the mission requirements is known.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Part number</th>
+<th>Supplier</th>
+<th>Qty</th>
+<th>Each</th>
+<th>Line</th>
+<th>Module</th>
+<th>Checked</th>
+<th>Note</th>
+<th>Buy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>Frame, four motors, four speed controllers, propellers, power board</td>
+<td>Holybro X500 V2 ARF Kit, SKU30125</td>
+<td><a href="https://holybro.com/products/x500-v2-kits">Holybro</a></td>
+<td>1</td>
+<td>$329.99</td>
+<td>$329.99</td>
+<td>1, 3</td>
+<td><span class="pill warn">Search</span></td>
+<td>Snippets disagree on stock. Check the motor rating on the page.</td>
+<td class="box">☐</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Subtotal A: $329.99</strong></p>
+<h2 id="parts--p-payload-visual-camera">P. Payload: visual camera</h2>
+<p>The baseline payload. Module 2 builds the pod around it.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Part number</th>
+<th>Supplier</th>
+<th>Qty</th>
+<th>Each</th>
+<th>Line</th>
+<th>Module</th>
+<th>Checked</th>
+<th>Note</th>
+<th>Buy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>Companion computer</td>
+<td>Raspberry Pi 5, 4 GB, SC1111</td>
+<td><a href="https://www.pishop.us/product/raspberry-pi-5-4gb/">PiShop.us</a></td>
+<td>1</td>
+<td>$110.00</td>
+<td>$110.00</td>
+<td>2</td>
+<td><span class="pill ok">Page</span></td>
+<td>Out of stock here and at Adafruit ($130). The 8 GB board is in stock at Adafruit for $200.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Cooler</td>
+<td>Raspberry Pi Active Cooler, SC1148</td>
+<td><a href="https://www.pishop.us/product/raspberry-pi-active-cooler/">PiShop.us</a></td>
+<td>1</td>
+<td>$12.95</td>
+<td>$12.95</td>
+<td>2</td>
+<td><span class="pill ok">Page</span></td>
+<td>In stock.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Bench power supply for the computer</td>
+<td>Raspberry Pi 27W USB-C Power Supply, white, SC1153</td>
+<td><a href="https://www.pishop.us/product/raspberry-pi-27w-usb-c-power-supply-white-us/">PiShop.us</a></td>
+<td>1</td>
+<td>$12.95</td>
+<td>$12.95</td>
+<td>2</td>
+<td><span class="pill ok">Page</span></td>
+<td>In stock.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>Camera</td>
+<td>Raspberry Pi Camera Module 3, SC1223</td>
+<td><a href="https://www.pishop.us/product/raspberry-pi-camera-module-3/">PiShop.us</a></td>
+<td>1</td>
+<td>$29.25</td>
+<td>$29.25</td>
+<td>2</td>
+<td><span class="pill ok">Page</span></td>
+<td>In stock. The Wide version is $38.50 at Adafruit.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>Camera cable for the Pi 5</td>
+<td>Raspberry Pi SC1130</td>
+<td><a href="https://www.pishop.us/product/camera-cable-for-raspberry-pi-5/">PiShop.us</a></td>
+<td>1</td>
+<td>$3.95</td>
+<td>$3.95</td>
+<td>2</td>
+<td><span class="pill ok">Page</span></td>
+<td>In stock.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>5 V regulator from the flight battery</td>
+<td>Pololu D36V50F5, item 4091</td>
+<td><a href="https://www.pololu.com/product/4091">Pololu</a></td>
+<td>1</td>
+<td>$44.95</td>
+<td>$44.95</td>
+<td>2</td>
+<td><span class="pill ok">Page</span></td>
+<td>Out of stock at Pololu. The D24V50F5, item 2851, is $32.95. Check its input rating against a full 4S battery.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>P7</td>
+<td>microSD card, 64 GB, high endurance</td>
+<td>SanDisk SDSQQNR-064G-GN6IA</td>
+<td><a href="https://www.pishop.us/product/sandisk-64gb-high-endurance-microsdxc-card/">PiShop.us</a></td>
+<td>1</td>
+<td>$30.95</td>
+<td>$30.95</td>
+<td>2</td>
+<td><span class="pill ok">Page</span></td>
+<td>In stock.</td>
+<td class="box">☐</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Subtotal P: $245.00</strong></p>
+<h2 id="parts--s-structures-and-test">S. Structures and test</h2>
+<p>Module 3 builds and breaks parts. Module 5 inspects the aircraft.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Part number</th>
+<th>Supplier</th>
+<th>Qty</th>
+<th>Each</th>
+<th>Line</th>
+<th>Module</th>
+<th>Checked</th>
+<th>Note</th>
+<th>Buy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Load cell, 10 kg, for a thrust stand you build</td>
+<td>SparkFun SEN-13329</td>
+<td><a href="https://www.sparkfun.com/load-cell-10kg-straight-bar-tal220.html">SparkFun</a></td>
+<td>1</td>
+<td>$12.95</td>
+<td>$12.95</td>
+<td>3</td>
+<td><span class="pill ok">Page</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Load cell amplifier, HX711</td>
+<td>SparkFun SEN-13879</td>
+<td><a href="https://www.sparkfun.com/sparkfun-load-cell-amplifier-hx711.html">SparkFun</a></td>
+<td>1</td>
+<td>$4.95</td>
+<td>$4.95</td>
+<td>3</td>
+<td><span class="pill ok">Page</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Carbon fibre cloth, plain weave, 1 yard</td>
+<td>Composite Envisions F-1147-50-WL</td>
+<td><a href="https://www.compositeenvisions.com/Commercial-Grade-Plain-Weave-Carbon-Fiber-Fabric-3k-5.7oz-193gsm">Composite Envisions</a></td>
+<td>1</td>
+<td>$31.00</td>
+<td>$31.00</td>
+<td>3</td>
+<td><span class="pill warn">Search</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Epoxy resin, 1 quart</td>
+<td>West System 105-A</td>
+<td><a href="https://www.westmarine.com/west-system-105-a-epoxy-resin-323733.html">West Marine</a></td>
+<td>1</td>
+<td>$62.58</td>
+<td>$62.58</td>
+<td>3</td>
+<td><span class="pill warn">Search</span></td>
+<td>Price is from another seller.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Epoxy hardener</td>
+<td>West System 205-A</td>
+<td><a href="https://www.westmarine.com/search?q=west+system+205-A">West Marine</a></td>
+<td>1</td>
+<td>$34.67</td>
+<td>$34.67</td>
+<td>3</td>
+<td><span class="pill warn">Search</span></td>
+<td>Maker's January 2025 list price. Link is a search.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>Nitrile gloves, 100</td>
+<td>FIRM GRIP 13547-110</td>
+<td><a href="https://www.homedepot.com/p/FIRM-GRIP-Pro-Cleaning-Disposable-Nitrile-Gloves-100-Count-13547-110/314819761">Home Depot</a></td>
+<td>1</td>
+<td>$9.97</td>
+<td>$9.97</td>
+<td>3</td>
+<td><span class="pill warn">Search</span></td>
+<td>The page did not open. Any nitrile gloves will do.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>PETG filament, 1 kg</td>
+<td>Polymaker PolyLite PETG, PB01007</td>
+<td><a href="https://www.bhphotovideo.com/c/product/1809124-REG/polymaker_pb01007_polylite_petg_1_75mm_1000g.html">B&amp;H</a></td>
+<td>1</td>
+<td>$22.99</td>
+<td>$22.99</td>
+<td>3</td>
+<td><span class="pill warn">Search</span></td>
+<td>Only if you have a 3D printer.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>M3 socket screw and nut kit, stainless</td>
+<td>MYWISH SF-TZ00085 (Home Depot item 337777102)</td>
+<td><a href="https://www.homedepot.com/p/337777102">Home Depot</a></td>
+<td>1</td>
+<td>$17.73</td>
+<td>$17.73</td>
+<td>3</td>
+<td><span class="pill ok">Page</span></td>
+<td>Plain nuts. Locking nuts not found.</td>
+<td class="box">☐</td>
+</tr>
+<tr>
+<td>S9</td>
+<td>Threadlocker, medium strength, 10 mL</td>
+<td>Loctite 243, item 1329837</td>
+<td><a href="https://www.hisco.com/Product/1329837-30769">Hisco</a></td>
+<td>1</td>
+<td>$16.40</td>
+<td>$16.40</td>
+<td>5</td>
+<td><span class="pill warn">Search</span></td>
+<td></td>
+<td class="box">☐</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Subtotal S: $213.24</strong></p>
+<h2 id="parts--options-not-in-the-total">Options, not in the total</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Item</th>
+<th>Part number</th>
+<th>Supplier</th>
+<th>Estimate</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thermal payload</td>
+<td>Thermal camera with USB video, 160 × 120</td>
+<td>PureThermal Mini Pro JST-SR with FLIR Lepton 3.5</td>
+<td><a href="https://www.sparkfun.com/purethermal-mini-pro-jst-sr-with-flir-lepton-3-5.html">SparkFun</a></td>
+<td>$369.95</td>
+<td>Price read from the page. One part, works as a USB camera.</td>
+</tr>
+<tr>
+<td>Thermal payload</td>
+<td>Thermal camera, 256 × 192, USB-C</td>
+<td>Topdon TC001</td>
+<td><a href="https://www.topdon.us/collections/thermal-imagers/products/tc001">Topdon</a></td>
+<td>$289.00</td>
+<td>Shown sold out at the maker. Built for phones, so check it works with the Pi before buying.</td>
+</tr>
+<tr>
+<td>Tag receiver payload</td>
+<td>Software radio with dipole antenna</td>
+<td>RTL-SDR Blog V4 (SparkFun WRL-27543)</td>
+<td><a href="https://www.sparkfun.com/rtl-sdr-blog-v4-usb-dongle-with-dipole-antenna-kit.html">SparkFun</a></td>
+<td>$84.95</td>
+<td>Price read from the page. This model is being discontinued. Its successor, the V4L, is about $40 plus $18 for antennas at <a href="https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/">rtl-sdr.com</a>.</td>
+</tr>
+<tr>
+<td>Tag receiver payload</td>
+<td>Directional antenna for the tag frequency</td>
+<td>Not found</td>
+<td></td>
+<td></td>
+<td>Depends on the tag frequency your partner uses.</td>
+</tr>
+<tr>
+<td>Bench</td>
+<td>Fume extractor</td>
+<td>Hakko FA-400, FA400-04</td>
+<td><a href="https://www.ifixit.com/products/smoke-absorber-hakko-fa-400">iFixit</a></td>
+<td>$82.99</td>
+<td>Or solder beside an open window with a fan.</td>
+</tr>
+<tr>
+<td>Module 3</td>
+<td>Ready-made thrust stand</td>
+<td>Tyto Robotics Series 1585</td>
+<td><a href="https://tytorobotics.com/products/thrust-stand-series-1580">Tyto Robotics</a></td>
+<td>Quote only</td>
+<td>S1 and S2 build one instead.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="parts--not-found">Not found</h2>
+<p>These are needed and have no supplier or price yet.</p>
+<ul>
+<li>Spare 10-inch propellers for the X500 V2</li>
+<li>Two 18650 cells for the transmitter</li>
+<li>Wire labels</li>
+<li>Epoxy mixing cups and sticks</li>
+<li>M3 locking nuts</li>
+<li>4 mm blades for the torque screwdriver</li>
+</ul>
+<h2 id="parts--notes-to-read-before-you-approve">Notes to read before you approve</h2>
+<p><strong>Remote ID.</strong> A home-built aircraft meets the FAA rule with a broadcast module that the FAA has accepted. Secondary sources say the Dronetag Beacon was accepted in November 2022. The FAA's <a href="https://uasdoc.faa.gov/listDocs">declaration of compliance list</a> could not be searched from the build environment, so confirm the module there before you buy. The Holybro Remote ID module costs about $39 and plugs into the autopilot, but Holybro's <a href="https://docs.holybro.com/radio/remote-id/overview-and-spec">own documentation</a> says the buyer must file the declaration, and no accepted one was found. It is not on this list for that reason.</p>
+<p><strong>Imported parts.</strong> In December 2025 the Federal Communications Commission added foreign-made uncrewed aircraft and their key components to its Covered List. Reports say this blocks approval of new radio products and does not stop the sale of products approved earlier. US shops still list the Holybro and RadioMaster parts above, many as out of stock. Treat availability of F1 to F4 and A1 as uncertain, and check stock before you settle the design. Background: <a href="https://docs.fcc.gov/public/attachments/DOC-417528A1.pdf">FCC fact sheet</a>, <a href="https://www.wiley.law/alert-FCC-Drone-Ban-Update-Roundup-First-Conditional-Approvals-a-Limited-Waiver-Quiet-Revocations-and-First-Challenges-to-the-Ban">Wiley summary</a>.</p>
+<p><strong>Fuse and wire sizes.</strong> E1, E2, E8 and E9 assume a 50 A main fuse and 12 AWG battery leads. You work out the real values in Module 1, lesson 2. Order after that lesson if you want to be exact.</p>
+<p><strong>The airframe kit.</strong> The X500 V2 kit includes a power distribution board. Module 1 has you build the power distribution and harness from your own drawing, so the board is a reference to compare against and not the part you fly. Module 3 has you measure the kit's motors on your thrust stand and build structure of your own to load-test.</p>
+<p><strong>Voltage.</strong> A 4S battery is 16.8 V when full. Everything here stays under the 24 V DC limit in design rule 2.</p>
+<h2 id="parts--approval">Approval</h2>
+<ul>
+<li>☐ Budget ceiling set: $________</li>
+<li>☐ Every row you will buy has been opened and ticked, Search rows first</li>
+<li>☐ "Not found" items sourced</li>
+<li>Approved by: ____________________  Date: ____________</li>
+</ul></section><section class="view" id="progress" data-file="course/PROGRESS.md"><h1 id="progress--progress">Progress</h1>
+<p>The agent reads this file before it writes each module. Every lesson appends to it. Do not delete old entries.</p>
+<h2 id="progress--state">State</h2>
+<ul>
+<li><strong>Current module:</strong> 0. Diagnostic, bench and mission</li>
+<li><strong>Build gate:</strong> CLOSED. Module 1 is not written until both gate items below are done.</li>
+</ul>
+<h2 id="progress--gate-before-module-1">Gate before Module 1</h2>
+<ul>
+<li>☐ Research question written and mission requirements approved: <a href="#mission">module-0/mission-requirements.md</a></li>
+<li>☐ Parts list approved, with the order lines chosen: <a href="#parts">parts-list.md</a></li>
+</ul>
+<h2 id="progress--open-decisions-from-the-spec">Open decisions from the spec</h2>
+<p>Fill each one in as it is settled. Module 0 settles the first six.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Answer</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Research question, and the partner who sets it with you</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Survey site, and who gives permission to fly there</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Payload: visual camera only, thermal camera, or tag receiver</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Parts budget ceiling</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Where the bench lives, and where batteries are charged and stored</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fabrication tools available: 3D printer, laser cutter, composite supplies</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Whether to take the stretch module</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Start date, and which three days each week</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="progress--faa-remote-pilot-certificate">FAA remote pilot certificate</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Done</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FAA tracking number obtained</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Study started (runs alongside Modules 1 to 4)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Knowledge test booked</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Knowledge test passed</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Certificate application submitted</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Aircraft registered and marked</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="progress--session-record">Session record</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Module.Session</th>
+<th>Done?</th>
+<th>Minutes at the bench</th>
+<th>Definition of done met</th>
+<th>Notes for the next module</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>0.1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div></section><section class="view" id="safety-check" data-file="course/safety-check.md"><h1 id="safety-check--safety-check">Safety check</h1>
+<p>Run this before any lesson that involves power or flight. It takes two minutes. Say each line aloud and touch the thing it names.</p>
+<h2 id="safety-check--every-powered-session">Every powered session</h2>
+<ol>
+<li><strong>Glasses on.</strong> Safety glasses stay on while anything is powered, soldered or cut.</li>
+<li><strong>Bench clear.</strong> No loose wire offcuts, screws or tools on the mat. No drinks on the bench.</li>
+<li><strong>Battery looked at.</strong> No swelling, dents, torn wrap or damaged leads. A battery that fails this goes in the metal box and is not used.</li>
+<li><strong>Propellers off.</strong> Propellers come off for all bench work. They go on only when a test card says so.</li>
+<li><strong>Polarity checked.</strong> Red to positive, black to negative, checked with the meter before the first connection of the day.</li>
+<li><strong>Current limited.</strong> First power-up of any new wiring runs from the bench supply with a current limit, or through a fuse. Never straight from a flight battery.</li>
+<li><strong>Fire kit in reach.</strong> Extinguisher by the door. Metal box open and empty beside the charging zone.</li>
+<li><strong>Charging watched.</strong> You stay in the room while a battery charges.</li>
+</ol>
+<h2 id="safety-check--every-flight-in-addition">Every flight, in addition</h2>
+<ol>
+<li><strong>Legal.</strong> Remote pilot certificate with you, aircraft registered and marked, Remote ID working, airspace checked for this site and time.</li>
+<li><strong>Permitted.</strong> Written permission from the landowner or manager for this site and date.</li>
+<li><strong>Wildlife limits.</strong> Minimum altitude, approach distance and season limits from the mission requirements are loaded in the plan. If an animal reacts, you climb and leave.</li>
+<li><strong>Failsafes tested.</strong> Lost link, low battery and geofence each checked on the ground today.</li>
+<li><strong>People clear.</strong> Nobody under the flight path. Take-off area marked.</li>
+</ol>
+<p>If any line fails, stop. Fix it or end the session. Write what failed in the build log.</p></section><section class="view" id="battery" data-file="course/battery-procedure.md"><h1 id="battery--lithium-battery-procedure">Lithium battery procedure</h1>
+<p>Design rule 2 says lithium batteries are charged, stored and carried by a written procedure. This is that procedure. You fill in the blanks in Module 0, sign it, and follow it for the whole course.</p>
+<p>A lithium polymer battery, or LiPo, stores a lot of energy in a soft pouch. Damaged or overcharged, it can catch fire and cannot be put out with water alone. The limits below are the standard ones for LiPo cells. Check them against the label and data sheet of the battery you buy. If the label is stricter, the label wins.</p>
+<h2 id="battery--limits">Limits</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full</td>
+<td>4.20 V per cell</td>
+<td>Never charge above this. A 4S battery, which has four cells in series, is full at 16.8 V.</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>3.80 to 3.85 V per cell</td>
+<td>Leave batteries here when you will not fly within two days. 4S: about 15.3 V.</td>
+</tr>
+<tr>
+<td>Land</td>
+<td>3.5 V per cell under load</td>
+<td>Plan to be on the ground by this point. 4S: 14.0 V.</td>
+</tr>
+<tr>
+<td>Empty</td>
+<td>3.3 V per cell</td>
+<td>Do not go below this. A cell that has rested below 3.0 V is retired.</td>
+</tr>
+<tr>
+<td>Charge rate</td>
+<td>1C</td>
+<td>1C means a current equal to the capacity. A 5,000 mAh battery charges at 5.0 A.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="battery--where">Where</h2>
+<ul>
+<li>Charging zone: ______________________________________________</li>
+<li>Surface it sits on: _________________________________________</li>
+<li>Storage box and where it lives: _____________________________</li>
+<li>Nearest extinguisher: _______________________________________</li>
+</ul>
+<h2 id="battery--charging">Charging</h2>
+<ol>
+<li>Look the battery over. No swelling, dents, torn wrap or damaged leads.</li>
+<li>Put it on the charging zone surface. Nothing else is on that surface.</li>
+<li>Plug in the main lead and the balance lead. The balance lead is the small white connector that lets the charger read each cell.</li>
+<li>Set the charger: LiPo, balance charge, the right cell count, 1C.</li>
+<li>Check the charger shows the cell count you set and all cell voltages within 0.1 V of each other.</li>
+<li>Start. Stay in the room. Touch the battery after five minutes. Warm is a stop.</li>
+<li>When it finishes, unplug the battery first, then the charger.</li>
+</ol>
+<h2 id="battery--storing">Storing</h2>
+<ol>
+<li>Storage-charge any battery you will not fly within two days.</li>
+<li>Store batteries in the metal box, lid resting shut and not latched, so gas can escape.</li>
+<li>Keep the box away from heat, sun and anything that burns.</li>
+</ol>
+<h2 id="battery--carrying">Carrying</h2>
+<ol>
+<li>Each battery travels in its own fire-resistant bag, with its connector covered.</li>
+<li>Never leave batteries in a parked car in sun or frost.</li>
+</ol>
+<h2 id="battery--a-damaged-swollen-or-hot-battery">A damaged, swollen or hot battery</h2>
+<ol>
+<li>Stop charging or using it. Unplug it if that is safe.</li>
+<li>Move it outside onto bare ground or concrete, using the metal box.</li>
+<li>Watch from a distance for at least 30 minutes.</li>
+<li>Do not put it in household waste. Take it to a battery recycling or household hazardous waste site: ______________________________</li>
+</ol>
+<h2 id="battery--if-it-catches-fire">If it catches fire</h2>
+<ol>
+<li>Get out and call 911. Do not breathe the smoke.</li>
+<li>Only if the fire is small and your way out is clear, use the extinguisher on what is burning around the battery.</li>
+</ol>
+<p>Signed: ____________________  Date: ____________</p></section><section class="view" id="build-log" data-file="course/BUILD_LOG.md"><h1 id="build-log--build-log">Build log</h1>
+<p>Every lesson and build session adds one line and one photo here. This is the start of the build record you will hand to an inspector in Module 5.</p>
+<p>Write what broke and what fixed it. If nothing broke, write what you measured. Put photos in <code>course/photos/</code> and name them <code>YYYY-MM-DD-short-name.jpg</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Module.Session</th>
+<th>What you built or measured</th>
+<th>What broke</th>
+<th>What fixed it</th>
+<th>Photo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>0.1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div></section>
+</main>
+</div>
+<script>
+(function(){
+  var views=[].slice.call(document.querySelectorAll('.view')),links=[].slice.call(document.querySelectorAll('nav a')),file=document.getElementById('file');
+  function show(){
+    var h=decodeURIComponent(location.hash.slice(1)),target=h?document.getElementById(h):null,view=target?target.closest('.view'):null;
+    if(!view){view=views[0];target=null}
+    views.forEach(function(v){v.classList.toggle('on',v===view)});
+    links.forEach(function(a){if(a.dataset.v===view.id){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')});
+    file.textContent=view.dataset.file;
+    if(target&&target!==view)target.scrollIntoView();else window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);show();
+})();
+</script>
+</body>
+</html>
